@@ -92,9 +92,28 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
 @media(prefers-reduced-motion:no-preference){.motion-stage{animation:film-intro .95s cubic-bezier(.2,.75,.23,1) both}@keyframes film-intro{from{clip-path:inset(0 8% round 16px);opacity:.68}to{clip-path:inset(0 round 16px);opacity:1}}}
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);gap:22px}.motion-stage{aspect-ratio:1.65}.hero .hero-note{margin-bottom:18px}}
 .hero-media{min-width:0;display:grid;gap:12px}
-.brand-proof{margin:0;justify-self:center;width:min(100%,27rem);background:#13110f;border-radius:12px;overflow:hidden}
-.brand-proof img{display:block;width:100%;height:auto;aspect-ratio:3.35;object-fit:cover;object-position:center}
-@media(max-width:720px){.hero-media{gap:9px}.brand-proof{width:min(100%,24rem)}}
+@media(max-width:720px){.hero-media{gap:9px}
+body{background:radial-gradient(ellipse at 76% 8%,color-mix(in srgb,var(--orange) 11%,transparent),transparent 42%),var(--bg)}
+.top{border:0;padding-top:18px}
+.bar{min-height:62px;width:min(100%,var(--max));gap:clamp(12px,3vw,32px);padding:8px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.bar .brand{padding-inline:5px}
+.bar nav a{padding-inline:8px;border-radius:7px}
+.bar nav a:hover{background:var(--bg)}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:0;overflow:hidden;margin-block:22px clamp(34px,6vw,76px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+.hero-copy{align-self:center;min-width:0;padding:clamp(24px,5vw,66px)}
+.hero h1{font-size:clamp(2.2rem,5.3vw,4.65rem)}
+.hero-media{min-width:0;display:flex}
+.motion-stage{width:100%;min-height:100%;aspect-ratio:auto;border:0;border-radius:0;background-color:#100906}
+.motion-stage video{opacity:.83}
+.motion-stage::after{background:radial-gradient(ellipse at center,#0d0704a6,transparent 80%),linear-gradient(0deg,#100805b8,transparent 30%)}
+.film-wordmark{display:block;width:min(90%,420px);height:auto;aspect-ratio:2;object-fit:contain;mix-blend-mode:screen}
+@media(max-width:720px){
+ .top{padding-top:10px}.bar{padding:5px 9px 0}.bar nav a{padding-inline:4px}
+ .hero{grid-template-columns:minmax(0,1fr);margin-block:14px 30px;border-radius:16px}
+ .hero-media{grid-row:1}.motion-stage{min-height:0;aspect-ratio:1.78}
+ .hero-copy{padding:21px 19px 25px}.hero h1{font-size:clamp(2.15rem,9vw,3.1rem)}
+ .film-wordmark{width:min(82%,360px)}
+}
 </style>
 </head>
 <body>
@@ -104,16 +123,16 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
 <div class="prefs"><button id="language" type="button" aria-label="Switch to English">EN</button><button id="theme" type="button">الوضع الفاتح</button></div>
 </div></header>
 <main class="wrap" id="home">
-<section class="hero"><div>
+<section class="hero"><div class="hero-copy">
 <h1><span lang="ar">أهلًا، أنا <bdi>NAR</bdi></span><span lang="en">Hi, I’m <bdi>NAR</bdi></span></h1>
 <p lang="ar">التسويق يخلّيني أفكّر في الناس والرسالة، والكمبيوتر يخلّيني أفكّر في كيف تشتغل الأشياء. بين الاثنين، ألقى مساحة أجرّب فيها أدوات الذكاء الاصطناعي، وأنتبه للضوء والتفاصيل من خلال التصوير.</p>
 <p lang="en">Marketing makes me think about people and the message. Computers make me think about how things work. In between, I like experimenting with AI tools and noticing light and detail through photography.</p>
 <p class="hero-note" lang="ar">هنا أشارك اهتماماتي ودوراتي والمشاريع اللي أشتغل عليها، ومنها مكتبة GitHub.</p><p class="hero-note" lang="en">This is where I share my interests, courses, and projects, including the GitHub Library.</p>
 <a class="cta" href="#projects"><span lang="ar">شوف مشاريعي</span><span lang="en">Explore my projects</span></a>
 </div><div class="hero-media">
-<figure class="brand-proof"><img src="nar-wordmark.webp" alt="NAR" width="960" height="480" fetchpriority="high"></figure>
 <figure class="motion-stage" aria-label="NAR">
   <video id="nar-film" muted loop playsinline preload="none" poster="nar-poster.jpg" aria-hidden="true"><source src="nar-motion.mp4" type="video/mp4"></video>
+  <img class="film-wordmark" src="nar-wordmark.webp" alt="" width="960" height="480" fetchpriority="high">
   <button type="button" id="film-toggle" class="film-toggle"><span lang="ar">تشغيل الفيديو</span><span lang="en">Play video</span></button>
 </figure></div></section>
 <section class="section split" id="interests"><h2><span lang="ar">مهاراتي واهتماماتي</span><span lang="en">Skills &amp; interests</span></h2><div class="list">

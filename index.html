@@ -81,7 +81,7 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
 .motion-stage{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;aspect-ratio:1.38;margin:0;border:1px solid #a75c35;border-radius:16px;background:#180d08 url('nar-poster.jpg') center/cover;color:#fff2e7;direction:ltr}
 .motion-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .motion-stage::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#1b0c0660,transparent 70%),linear-gradient(0deg,#100805b8,transparent 30%)}
-.film-mark{font:700 clamp(4rem,11vw,9.5rem)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em;text-shadow:0 4px 24px #160904}
+
 .film-toggle{position:absolute;inset:auto 12px 12px auto;min-height:44px;padding:6px 13px;border:1px solid #c98560;border-radius:8px;background:#27170f;color:#fff2e7;font-size:.875rem;font-weight:600}
 .film-toggle:hover{background:#552912}
 .section .tile{padding-block:18px 21px}
@@ -90,7 +90,11 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
 .feature:hover{background:color-mix(in srgb,var(--panel) 88%,var(--orange))}
 .project-action{display:inline-block;margin-top:16px;color:var(--accent);font-weight:700;text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){.motion-stage{animation:film-intro .95s cubic-bezier(.2,.75,.23,1) both}@keyframes film-intro{from{clip-path:inset(0 8% round 16px);opacity:.68}to{clip-path:inset(0 round 16px);opacity:1}}}
-@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);gap:22px}.motion-stage{aspect-ratio:1.65}.film-mark{font-size:clamp(3.6rem,19vw,7rem)}.hero .hero-note{margin-bottom:18px}}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);gap:22px}.motion-stage{aspect-ratio:1.65}.hero .hero-note{margin-bottom:18px}}
+.hero-media{min-width:0;display:grid;gap:12px}
+.brand-proof{margin:0;justify-self:center;width:min(100%,27rem);background:#13110f;border-radius:12px;overflow:hidden}
+.brand-proof img{display:block;width:100%;height:auto;aspect-ratio:3.35;object-fit:cover;object-position:center}
+@media(max-width:720px){.hero-media{gap:9px}.brand-proof{width:min(100%,24rem)}}
 </style>
 </head>
 <body>
@@ -106,11 +110,12 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
 <p lang="en">Marketing makes me think about people and the message. Computers make me think about how things work. In between, I like experimenting with AI tools and noticing light and detail through photography.</p>
 <p class="hero-note" lang="ar">هنا أشارك اهتماماتي ودوراتي والمشاريع اللي أشتغل عليها، ومنها مكتبة GitHub.</p><p class="hero-note" lang="en">This is where I share my interests, courses, and projects, including the GitHub Library.</p>
 <a class="cta" href="#projects"><span lang="ar">شوف مشاريعي</span><span lang="en">Explore my projects</span></a>
-</div><figure class="motion-stage" aria-label="NAR">
+</div><div class="hero-media">
+<figure class="brand-proof"><img src="nar-wordmark.webp" alt="NAR" width="960" height="480" fetchpriority="high"></figure>
+<figure class="motion-stage" aria-label="NAR">
   <video id="nar-film" muted loop playsinline preload="none" poster="nar-poster.jpg" aria-hidden="true"><source src="nar-motion.mp4" type="video/mp4"></video>
-  <strong class="film-mark" aria-hidden="true">NAR</strong>
   <button type="button" id="film-toggle" class="film-toggle"><span lang="ar">تشغيل الفيديو</span><span lang="en">Play video</span></button>
-</figure></section>
+</figure></div></section>
 <section class="section split" id="interests"><h2><span lang="ar">مهاراتي واهتماماتي</span><span lang="en">Skills &amp; interests</span></h2><div class="list">
 <article class="tile"><h3><span lang="ar">التسويق</span><span lang="en">Marketing</span></h3><p lang="ar">أهتم بفهم مين الجمهور، وشو المشكلة اللي يحاول يحلّها، وكيف ممكن نشرح له قيمة المنتج بكلام واضح. يعجبني الجزء اللي يحوّل الفكرة من وصف عام إلى رسالة ومحتوى يناسبون الناس اللي نبي نوصل لهم.</p><p lang="en">I’m interested in who an audience is, what problem they want to solve, and how to explain a product’s value clearly. I like turning a broad idea into a message and content that speak to the people it’s meant for.</p></article>
 <article class="tile"><h3><span lang="ar">الأجهزة والكمبيوتر</span><span lang="en">Computers &amp; hardware</span></h3><p lang="ar">أحب أشتغل على أجهزة الكمبيوتر وأفهم العلاقة بين القطع، توافقها، والأداء اللي تقدّمه في الاستخدام اليومي. يهمني اختيار الإعداد اللي يناسب الاستخدام وفهم سبب المشكلة لما شي ما يشتغل مثل المتوقع.</p><p lang="en">I enjoy working with computers and understanding how component compatibility and software choices shape everyday performance. I’m curious about choosing a setup for the job and figuring out what’s wrong when it behaves unexpectedly.</p></article>

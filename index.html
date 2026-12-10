@@ -42,10 +42,6 @@ html[lang="en"] .hero h1{letter-spacing:-.04em}
 .hero p{font-size:clamp(1.04rem,1.7vw,1.22rem);margin:0 0 24px;color:var(--soft);max-width:43ch}
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--orange);color:var(--ink);padding:8px 20px;border-radius:8px;text-decoration:none;font-weight:700}
 .cta:hover{background:#ffac73}
-.mark{position:relative;display:grid;place-items:center;aspect-ratio:1.26;direction:ltr;isolation:isolate;overflow:hidden;border-radius:16px;background:var(--orange);color:var(--ink)}
-.mark::before,.mark::after{content:'';position:absolute;pointer-events:none;z-index:-1;border:1px solid #702b163d;border-radius:50%;width:115%;aspect-ratio:1;inset:auto -53% -84% auto}
-.mark::after{width:150%;inset:auto -64% -106% auto}
-.mark strong{font:700 clamp(4rem,12vw,10rem)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em}
 .section{border-top:1px solid var(--line);padding-block:clamp(35px,6vw,72px);scroll-margin-top:15px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:20px clamp(24px,6vw,65px)}
 .section h2{font-size:clamp(1.6rem,3.5vw,2.65rem);line-height:1.15;margin:0;text-wrap:balance}
@@ -72,13 +68,29 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
  .hero{gap:24px;padding-block:30px 34px}
  .hero h1{font-size:clamp(2.45rem,10vw,4rem);margin-bottom:12px}
  .hero p{margin-bottom:18px}
- .mark{aspect-ratio:2.35}
- .mark strong{font-size:clamp(3.4rem,17vw,7rem)}
  .split{gap:13px}
  .section{padding-block:32px}
 }
 @media(max-width:480px){.list{grid-template-columns:minmax(0,1fr)}.cta{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* The motion study is the focal point. The rest of the page stays easy to read. */
+.hero{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(26px,5vw,70px)}
+.hero p{max-width:52ch}
+.hero .hero-note{font-size:1rem;margin-block:-8px 24px}
+.motion-stage{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;aspect-ratio:1.38;margin:0;border:1px solid #a75c35;border-radius:16px;background:#180d08 url('nar-poster.jpg') center/cover;color:#fff2e7;direction:ltr}
+.motion-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.motion-stage::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#1b0c0660,transparent 70%),linear-gradient(0deg,#100805b8,transparent 30%)}
+.film-mark{font:700 clamp(4rem,11vw,9.5rem)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em;text-shadow:0 4px 24px #160904}
+.film-toggle{position:absolute;inset:auto 12px 12px auto;min-height:44px;padding:6px 13px;border:1px solid #c98560;border-radius:8px;background:#27170f;color:#fff2e7;font-size:.875rem;font-weight:600}
+.film-toggle:hover{background:#552912}
+.section .tile{padding-block:18px 21px}
+.section .tile p+p,.feature p+p{margin-block-start:.65em}
+.feature{transition:border-color .2s ease,background-color .2s ease}
+.feature:hover{background:color-mix(in srgb,var(--panel) 88%,var(--orange))}
+.project-action{display:inline-block;margin-top:16px;color:var(--accent);font-weight:700;text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){.motion-stage{animation:film-intro .95s cubic-bezier(.2,.75,.23,1) both}@keyframes film-intro{from{clip-path:inset(0 8% round 16px);opacity:.68}to{clip-path:inset(0 round 16px);opacity:1}}}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);gap:22px}.motion-stage{aspect-ratio:1.65}.film-mark{font-size:clamp(3.6rem,19vw,7rem)}.hero .hero-note{margin-bottom:18px}}
 </style>
 </head>
 <body>
@@ -90,21 +102,26 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
 <main class="wrap" id="home">
 <section class="hero"><div>
 <h1><span lang="ar">أهلًا، أنا <bdi>NAR</bdi></span><span lang="en">Hi, I’m <bdi>NAR</bdi></span></h1>
-<p lang="ar">أهتم بالتسويق والتقنية، وأحب أشتغل على أجهزة الكمبيوتر، أجرّب أدوات الذكاء الاصطناعي، وأشوف التفاصيل من خلال عدسة الكاميرا.</p>
-<p lang="en">I’m interested in marketing and technology. I enjoy working with computers, exploring AI tools, and noticing the details through a camera lens.</p>
+<p lang="ar">التسويق يخلّيني أفكّر في الناس والرسالة، والكمبيوتر يخلّيني أفكّر في كيف تشتغل الأشياء. بين الاثنين، ألقى مساحة أجرّب فيها أدوات الذكاء الاصطناعي، وأنتبه للضوء والتفاصيل من خلال التصوير.</p>
+<p lang="en">Marketing makes me think about people and the message. Computers make me think about how things work. In between, I like experimenting with AI tools and noticing light and detail through photography.</p>
+<p class="hero-note" lang="ar">هنا أشارك اهتماماتي ودوراتي والمشاريع اللي أشتغل عليها، ومنها مكتبة GitHub.</p><p class="hero-note" lang="en">This is where I share my interests, courses, and projects, including the GitHub Library.</p>
 <a class="cta" href="#projects"><span lang="ar">شوف مشاريعي</span><span lang="en">Explore my projects</span></a>
-</div><div class="mark" aria-hidden="true"><strong>NAR</strong></div></section>
+</div><figure class="motion-stage" aria-label="NAR">
+  <video id="nar-film" muted loop playsinline preload="none" poster="nar-poster.jpg" aria-hidden="true"><source src="nar-motion.mp4" type="video/mp4"></video>
+  <strong class="film-mark" aria-hidden="true">NAR</strong>
+  <button type="button" id="film-toggle" class="film-toggle"><span lang="ar">تشغيل الفيديو</span><span lang="en">Play video</span></button>
+</figure></section>
 <section class="section split" id="interests"><h2><span lang="ar">مهاراتي واهتماماتي</span><span lang="en">Skills &amp; interests</span></h2><div class="list">
-<article class="tile"><h3><span lang="ar">التسويق</span><span lang="en">Marketing</span></h3><p lang="ar">أهتم بفهم الجمهور، وصياغة الرسائل، وتحويل الأفكار إلى محتوى يوضح قيمة المنتج.</p><p lang="en">I’m interested in understanding audiences, shaping messages, and turning ideas into content that communicates a product’s value.</p></article>
-<article class="tile"><h3><span lang="ar">الأجهزة والكمبيوتر</span><span lang="en">Computers &amp; hardware</span></h3><p lang="ar">أحب أشتغل على الأجهزة وأفهم كيف تتكامل القطع والبرامج في الاستخدام اليومي.</p><p lang="en">I enjoy working with computers and understanding how components and software fit together in everyday use.</p></article>
-<article class="tile"><h3><span lang="ar">التصوير</span><span lang="en">Photography</span></h3><p lang="ar">يشدّني كيف تغيّر الإضاءة والزاوية والتكوين طريقة ما نشوف المشهد.</p><p lang="en">I’m drawn to how light, perspective, and composition change the way we see a scene.</p></article>
-<article class="tile"><h3><span lang="ar">الذكاء الاصطناعي</span><span lang="en">Artificial intelligence</span></h3><p lang="ar">أحب أجرّب أدوات الذكاء الاصطناعي وأستكشف استخدامها في التعلّم والمحتوى والمشاريع.</p><p lang="en">I like trying AI tools and exploring where they fit into learning, content, and projects.</p></article>
+<article class="tile"><h3><span lang="ar">التسويق</span><span lang="en">Marketing</span></h3><p lang="ar">أهتم بفهم مين الجمهور، وشو المشكلة اللي يحاول يحلّها، وكيف ممكن نشرح له قيمة المنتج بكلام واضح. يعجبني الجزء اللي يحوّل الفكرة من وصف عام إلى رسالة ومحتوى يناسبون الناس اللي نبي نوصل لهم.</p><p lang="en">I’m interested in who an audience is, what problem they want to solve, and how to explain a product’s value clearly. I like turning a broad idea into a message and content that speak to the people it’s meant for.</p></article>
+<article class="tile"><h3><span lang="ar">الأجهزة والكمبيوتر</span><span lang="en">Computers &amp; hardware</span></h3><p lang="ar">أحب أشتغل على أجهزة الكمبيوتر وأفهم العلاقة بين القطع، توافقها، والأداء اللي تقدّمه في الاستخدام اليومي. يهمني اختيار الإعداد اللي يناسب الاستخدام وفهم سبب المشكلة لما شي ما يشتغل مثل المتوقع.</p><p lang="en">I enjoy working with computers and understanding how component compatibility and software choices shape everyday performance. I’m curious about choosing a setup for the job and figuring out what’s wrong when it behaves unexpectedly.</p></article>
+<article class="tile"><h3><span lang="ar">التصوير</span><span lang="en">Photography</span></h3><p lang="ar">في التصوير أحب أراقب كيف يغيّر الضوء والزاوية والتكوين إحساس المشهد نفسه. شدّني كيف التغيير البسيط في مكان الوقوف أو توقيت اللقطة ممكن يبيّن تفصيل ما كان واضح قبل.</p><p lang="en">I’m drawn to how light, perspective, and composition change the feeling of the same scene. A small change in where I stand or when I take the shot can bring out a detail I might otherwise miss.</p></article>
+<article class="tile"><h3><span lang="ar">الذكاء الاصطناعي</span><span lang="en">Artificial intelligence</span></h3><p lang="ar">أحب أجرّب الذكاء الاصطناعي في التعلّم، ترتيب الأفكار وتطوير مسودات المحتوى. يهمني أعرف متى تختصر الأداة خطوة فعلًا، وكيف أراجع النتيجة وأعدّلها لين تصير مناسبة للمهمة.</p><p lang="en">I experiment with AI tools for learning, organizing ideas, and shaping early content drafts. I’m interested in where a tool actually saves a step, and how to review and refine the result for the task at hand.</p></article>
 </div></section>
 <section class="section split" id="courses"><h2><span lang="ar">الدورات والشهادات</span><span lang="en">Courses &amp; certificates</span></h2><div class="list">
-<article class="tile"><h3>Power BI</h3><p lang="ar">دورة في تحليل البيانات وعرضها بصريًا باستخدام Power BI.</p><p lang="en">A course in analyzing and visualizing data with Power BI.</p></article>
-<article class="tile"><h3><span lang="ar">الريادة والابتكار التسويقي</span><span lang="en">Entrepreneurship &amp; marketing innovation</span></h3><p lang="ar">دورة تجمع بين التفكير الريادي وتطوير الأفكار التسويقية.</p><p lang="en">A course that connects entrepreneurial thinking with developing marketing ideas.</p></article>
+<article class="tile"><h3>Power BI</h3><p lang="ar">دورة في تحليل البيانات وعرضها بصريًا باستخدام Power BI. اللي يهمّني في المجال هو تحويل الأرقام إلى تقرير يجاوب على سؤال واضح، مثل أي قناة تسويقية أداؤها أفضل خلال فترة محددة.</p><p lang="en">A course in analyzing and visualizing data with Power BI. What interests me is turning numbers into a report that answers a clear question, such as which marketing channel performed better over a given period.</p></article>
+<article class="tile"><h3><span lang="ar">الريادة والابتكار التسويقي</span><span lang="en">Entrepreneurship &amp; marketing innovation</span></h3><p lang="ar">دورة تربط التفكير الريادي بتطوير الأفكار التسويقية. يهمني فيها كيف تبدأ من احتياج عند الجمهور، ثم توضّح قيمة الفكرة وطريقة تقديمها له.</p><p lang="en">A course connecting entrepreneurial thinking with developing marketing ideas. I’m interested in starting with an audience need, then defining the idea’s value and how to communicate it.</p></article>
 </div></section>
-<section class="section split" id="projects"><h2><span lang="ar">مشاريعي</span><span lang="en">Projects</span></h2><a class="feature" href="https://8pog.github.io/github-bookmark-library/"><h3><span lang="ar">مكتبة GitHub</span><span lang="en">GitHub Library</span></h3><p lang="ar">دليل بحث وتصنيفات لمشاريع وأدوات مفتوحة المصدر، مع أوصاف عربية توضّح استخدام كل أداة.</p><p lang="en">A searchable directory of open-source tools, with categories and Arabic descriptions explaining what each project does.</p></a></section>
+<section class="section split" id="projects"><h2><span lang="ar">مشاريعي</span><span lang="en">Projects</span></h2><a class="feature" href="https://8pog.github.io/github-bookmark-library/"><h3><span lang="ar">مكتبة GitHub</span><span lang="en">GitHub Library</span></h3><p lang="ar">جمعت المشاريع اللي لفتت انتباهي في مكان واحد، وصنّفتها عشان يسهل اكتشاف أدوات جديدة. تقدر تبحث بالاسم أو الوصف، وتقرأ بالعربي شو بتعمل الأداة قبل ما تفتح مستودعها.</p><p lang="en">I put projects that caught my interest in one place and grouped them into categories. You can search by name or description and read what a tool does in Arabic before opening its repository.</p><span class="project-action" lang="ar">افتح مكتبة GitHub</span><span class="project-action" lang="en">Open the GitHub Library</span></a></section>
 <section class="section split" id="contact"><h2><span lang="ar">تواصل معي</span><span lang="en">Find me online</span></h2><div class="social"><a href="https://x.com/_8pog">X</a><a href="https://www.instagram.com/_8pog/">Instagram</a><a href="https://github.com/8pog">GitHub</a></div></section>
 </main><footer><div class="wrap"><bdi>NAR</bdi></div></footer>
 <script>
@@ -127,5 +144,38 @@ function render(lang,mode){
 render(read('language')==='en'?'en':'ar',read('theme')==='light'?'light':'dark');
 language.addEventListener('click',()=>{const lang=root.lang==='ar'?'en':'ar';render(lang,root.dataset.theme);save('language',lang)});
 theme.addEventListener('click',()=>{const mode=root.dataset.theme==='dark'?'light':'dark';render(root.lang,mode);save('theme',mode)});
+
+const film=document.querySelector('#nar-film');
+const filmToggle=document.querySelector('#film-toggle');
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+let filmEnabled=!reduce.matches;
+let filmVisible=false;
+function syncFilm(){
+  if(filmEnabled&&filmVisible&&!document.hidden){film.play().catch(()=>{});}
+  else{film.pause();}
+}
+function labelFilm(){
+  filmToggle.querySelector('[lang="ar"]').textContent=film.paused?'تشغيل الفيديو':'إيقاف الفيديو';
+  filmToggle.querySelector('[lang="en"]').textContent=film.paused?'Play video':'Pause video';
+}
+film.addEventListener('play',labelFilm);
+film.addEventListener('pause',labelFilm);
+filmToggle.addEventListener('click',()=>{
+  filmEnabled=film.paused;
+  if(filmEnabled){film.play().catch(()=>{});}else{film.pause();}
+});
+new IntersectionObserver(([entry])=>{filmVisible=entry.isIntersecting;syncFilm();},{threshold:.15}).observe(film);
+document.addEventListener('visibilitychange',syncFilm);
+reduce.addEventListener('change',()=>{filmEnabled=!reduce.matches;syncFilm();});
+if(!reduce.matches){
+  const reveals=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      if(!reduce.matches){entry.target.animate([{opacity:.76,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:460,easing:'cubic-bezier(.2,.75,.23,1)'});}
+      reveals.unobserve(entry.target);
+    }
+  },{threshold:.12});
+  document.querySelectorAll('.section').forEach(section=>reveals.observe(section));
+}
 </script>
 </body></html>

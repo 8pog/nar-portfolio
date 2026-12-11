@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="الموقع الشخصي لـ NAR. اهتماماتي في التسويق والتقنية والتصوير، ودوراتي ومشاريعي.">
+<meta name="description" content="Abu Nar’s personal site. Projects, courses, marketing, technology, and photography.">
 <meta name="theme-color" content="#12100f">
-<title>Abu Nar </title>
+<title>Abu Nar — Personal Site</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 :root {
@@ -168,13 +168,56 @@ main [hidden]{display:none}
   @media (max-width:650px) { .embers i:nth-child(n+8) {display:none} }
 }
 .discord-handle{display:inline-flex;align-items:center;gap:.25em;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;color:var(--accent)}
+
+/* Motion is concentrated in the hero and in feedback on controls. */
+:root[data-theme="dark"] { --bg:#100e0d; --panel:#1c1714; --line:#4e3527; --accent:#ffab75; }
+.brand { white-space:nowrap; font-size:clamp(1.05rem,3.7vw,1.55rem); }
+.hero { grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); }
+.hero h1 { letter-spacing:-.035em; }
+html[lang="ar"] .hero h1 { letter-spacing:normal; }
+.motion-stage { min-height:clamp(340px,44vw,540px); color:#fff4ea; }
+.motion-stage::before {
+  content:""; position:absolute; inset:-27%; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse at 62% 62%,#f75e273e,transparent 45%),radial-gradient(ellipse at 28% 38%,#ff9c5742,transparent 48%);
+}
+.stage-wordmark {
+  position:relative; padding-inline:10px; font-size:clamp(2.85rem,7vw,7rem);
+  line-height:1.05; font-weight:700; letter-spacing:-.04em; text-align:center;
+  color:#fff4ea; text-shadow:0 5px 40px #0d0604;
+}
+.stage-wordmark [lang="ar"] { letter-spacing:normal; }
+.film-toggle { z-index:1; }
+#site-nav a[aria-current="page"] { box-shadow:inset 0 -2px var(--accent); }
+.showcase-grid { gap:clamp(14px,2vw,24px); }
+.detail-card summary { -webkit-tap-highlight-color:#ff9f622a; }
+.detail-card[open] { border-color:var(--accent); }
+.card-art::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(0deg,#1c0f0970,transparent 44%); pointer-events:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .motion-stage::before { animation:heat-drift 9s ease-in-out infinite alternate; }
+  @keyframes heat-drift { from {transform:translate(-5%,4%) scale(.97)} to {transform:translate(6%,-4%) scale(1.06)} }
+  .stage-wordmark { animation:wordmark-appear .72s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes wordmark-appear { from {clip-path:inset(0 100% 0 0);opacity:.4;transform:translateY(8px)} to {clip-path:inset(0);opacity:1;transform:none} }
+  html[dir="rtl"] .stage-wordmark { animation-name:wordmark-appear-rtl; }
+  @keyframes wordmark-appear-rtl { from {clip-path:inset(0 0 0 100%);opacity:.4;transform:translateY(8px)} to {clip-path:inset(0);opacity:1;transform:none} }
+  #site-nav a { transition:background-color .2s,color .2s,box-shadow .2s; }
+  .cta { position:relative; isolation:isolate; overflow:hidden; }
+  .cta::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(105deg,transparent 20%,#fff5 50%,transparent 80%); transform:translateX(-110%); transition:transform .46s ease; }
+  .cta:is(:hover,:focus-visible)::before { transform:translateX(110%); }
+}
+@media (max-width:720px) {
+  .hero { grid-template-columns:minmax(0,1fr); }
+  .motion-stage { min-height:0; aspect-ratio:1.64; }
+  .stage-wordmark { font-size:clamp(2.8rem,11vw,5rem); }
+  .bar { gap:4px 8px; }
+  .prefs button { padding-inline:8px; }
+}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
-<a class="brand" href="#home">NAR</a>
+<a class="brand" href="#home"><span lang="en">Abu Nar</span><span lang="ar">أبو نار</span></a>
 <nav id="site-nav" aria-label="التنقل الرئيسي"><a href="#home" data-destination="home"><span lang="ar">الرئيسية</span><span lang="en">Home</span></a><a href="#projects" data-destination="projects"><span lang="ar">المشاريع</span><span lang="en">Projects</span></a><a href="#courses" data-destination="courses"><span lang="ar">الدورات</span><span lang="en">Courses</span></a><a href="#hardware" data-destination="hardware"><span lang="ar">الأجهزة</span><span lang="en">Hardware</span></a></nav>
-<div class="prefs"><button id="language" type="button" aria-label="Switch to English">EN</button><button id="theme" type="button">الوضع الفاتح</button></div>
+<div class="prefs"><button id="language" type="button" aria-label="التبديل إلى العربية" lang="ar">العربية</button><button id="theme" type="button">Light mode</button></div>
 </div></header>
 <main class="wrap" id="home">
 <section class="hero" data-page="home"><div class="hero-copy">
@@ -184,9 +227,9 @@ main [hidden]{display:none}
 <p class="hero-note" lang="ar">هنا أشارك اهتماماتي ودوراتي والمشاريع اللي أشتغل عليها، ومنها مكتبة GitHub.</p><p class="hero-note" lang="en">This is where I share my interests, courses, and projects, including the GitHub Library.</p>
 <a class="cta" href="#projects"><span lang="ar">شوف مشاريعي</span><span lang="en">Explore my projects</span></a>
 </div><div class="hero-media">
-<figure class="motion-stage" aria-label="NAR">
+<figure class="motion-stage">
   <video id="nar-film" muted loop playsinline preload="none" poster="nar-poster.jpg" aria-hidden="true"><source src="nar-motion.mp4" type="video/mp4"></video>
-  <img class="film-wordmark" src="nar-wordmark.webp" alt="" width="960" height="480" fetchpriority="high">
+  <div class="stage-wordmark"><span lang="en">Abu Nar</span><span lang="ar">أبو نار</span></div>
   <button type="button" id="film-toggle" class="film-toggle"><span lang="ar">تشغيل الفيديو</span><span lang="en">Play video</span></button>
 </figure></div></section>
 <section class="section split" id="interests" data-page="home"><h2><span lang="ar">مهاراتي واهتماماتي</span><span lang="en">Skills &amp; interests</span></h2><div class="list">
@@ -216,7 +259,7 @@ main [hidden]{display:none}
 <div class="card-body"><p lang="ar">أحب أعرف متى تظهر المشكلة وأقارن بين الأسباب المحتملة، مثل الحرارة أو ضغط الذاكرة أو إعدادات البرامج، قبل ما أقرر شو أغيّر.</p><p lang="en">I like identifying when an issue occurs and comparing possible causes, such as temperature, memory pressure, or software settings, before deciding what to change.</p></div>
 </details></div></section>
 <section class="section split" id="contact" data-page="home"><h2><span lang="ar">تواصل معي</span><span lang="en">Find me online</span></h2><div class="social"><a href="https://x.com/_8pog">X</a><a href="https://www.instagram.com/_8pog/">Instagram</a><a href="https://github.com/8pog">GitHub</a><a href="https://steamcommunity.com/profiles/76561199822552698/">Steam</a><span class="discord-handle" dir="ltr">Discord · <bdi>8pog</bdi></span></div></section>
-</main><footer><div class="wrap"><bdi>NAR</bdi></div></footer>
+</main><footer><div class="wrap"><span lang="en">Abu Nar</span><span lang="ar">أبو نار</span></div></footer>
 <script>
 const root=document.documentElement;
 const language=document.querySelector('#language');
@@ -229,13 +272,14 @@ function render(lang,mode){
   root.dir=arabic?'rtl':'ltr';
   document.querySelector('#site-nav').setAttribute('aria-label',arabic?'التنقل الرئيسي':'Main navigation');
   root.dataset.theme=mode;
-  document.title=arabic?'NAR — الموقع الشخصي':'NAR — Personal Site';
+  document.title=arabic?'أبو نار — الموقع الشخصي':'Abu Nar — Personal Site';
   document.querySelector('meta[name="theme-color"]').content=mode==='dark'?'#12100f':'#ffffff';
-  language.textContent=arabic?'EN':'العربية';
+  language.textContent=arabic?'English':'العربية';
+  language.lang=arabic?'en':'ar';
   language.setAttribute('aria-label',arabic?'Switch to English':'التبديل إلى العربية');
   theme.textContent=mode==='dark'?(arabic?'الوضع الفاتح':'Light mode'):(arabic?'الوضع الداكن':'Dark mode');
 }
-render(read('language')==='en'?'en':'ar',read('theme')==='light'?'light':'dark');
+render(read('language')==='ar'?'ar':'en',read('theme')==='light'?'light':'dark');
 language.addEventListener('click',()=>{const lang=root.lang==='ar'?'en':'ar';render(lang,root.dataset.theme);save('language',lang)});
 theme.addEventListener('click',()=>{const mode=root.dataset.theme==='dark'?'light':'dark';render(root.lang,mode);save('theme',mode)});
 

@@ -113,16 +113,31 @@ body{background:radial-gradient(ellipse at 76% 8%,color-mix(in srgb,var(--orange
  .hero-copy{padding:21px 19px 25px}.hero h1{font-size:clamp(2.15rem,9vw,3.1rem)}
  .film-wordmark{width:min(82%,360px)}
 }
+
+main [hidden]{display:none}
+#site-nav a[aria-current="page"]{color:var(--accent);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+#site-nav a{padding-inline:clamp(8px,1.4vw,16px)}
+.section.split{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:clamp(20px,4vw,42px);margin-block:0 16px}
+.section[data-page]:not([data-page="home"]){margin-block:22px clamp(32px,6vw,74px)}
+.section .tile{border-bottom-color:var(--line)}
+#courses .tile,.feature{background:var(--bg)}
+@media(max-width:720px){
+ .bar{width:calc(100% - 24px)}
+ .bar nav#site-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding-block:4px}
+ #site-nav a{font-size:.875rem;padding-inline:3px}
+ .section.split{padding:18px;margin-bottom:12px}
+}
+@media(max-width:355px){#site-nav a{font-size:.78rem}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="#home">NAR</a>
-<nav><a href="#interests"><span lang="ar">اهتماماتي</span><span lang="en">Interests</span></a><a href="#courses"><span lang="ar">الدورات</span><span lang="en">Courses</span></a><a href="#projects"><span lang="ar">المشاريع</span><span lang="en">Projects</span></a></nav>
+<nav id="site-nav" aria-label="التنقل الرئيسي"><a href="#home" data-destination="home"><span lang="ar">الرئيسية</span><span lang="en">Home</span></a><a href="#projects" data-destination="projects"><span lang="ar">المشاريع</span><span lang="en">Projects</span></a><a href="#courses" data-destination="courses"><span lang="ar">الدورات</span><span lang="en">Courses</span></a><a href="#hardware" data-destination="hardware"><span lang="ar">الأجهزة</span><span lang="en">Hardware</span></a></nav>
 <div class="prefs"><button id="language" type="button" aria-label="Switch to English">EN</button><button id="theme" type="button">الوضع الفاتح</button></div>
 </div></header>
 <main class="wrap" id="home">
-<section class="hero"><div class="hero-copy">
+<section class="hero" data-page="home"><div class="hero-copy">
 <h1><span lang="ar">أهلًا، أنا <bdi>NAR</bdi></span><span lang="en">Hi, I’m <bdi>NAR</bdi></span></h1>
 <p lang="ar">التسويق يخلّيني أفكّر في الناس والرسالة، والكمبيوتر يخلّيني أفكّر في كيف تشتغل الأشياء. بين الاثنين، ألقى مساحة أجرّب فيها أدوات الذكاء الاصطناعي، وأنتبه للضوء والتفاصيل من خلال التصوير.</p>
 <p lang="en">Marketing makes me think about people and the message. Computers make me think about how things work. In between, I like experimenting with AI tools and noticing light and detail through photography.</p>
@@ -134,18 +149,25 @@ body{background:radial-gradient(ellipse at 76% 8%,color-mix(in srgb,var(--orange
   <img class="film-wordmark" src="nar-wordmark.webp" alt="" width="960" height="480" fetchpriority="high">
   <button type="button" id="film-toggle" class="film-toggle"><span lang="ar">تشغيل الفيديو</span><span lang="en">Play video</span></button>
 </figure></div></section>
-<section class="section split" id="interests"><h2><span lang="ar">مهاراتي واهتماماتي</span><span lang="en">Skills &amp; interests</span></h2><div class="list">
+<section class="section split" id="interests" data-page="home"><h2><span lang="ar">مهاراتي واهتماماتي</span><span lang="en">Skills &amp; interests</span></h2><div class="list">
 <article class="tile"><h3><span lang="ar">التسويق</span><span lang="en">Marketing</span></h3><p lang="ar">أهتم بفهم مين الجمهور، وشو المشكلة اللي يحاول يحلّها، وكيف ممكن نشرح له قيمة المنتج بكلام واضح. يعجبني الجزء اللي يحوّل الفكرة من وصف عام إلى رسالة ومحتوى يناسبون الناس اللي نبي نوصل لهم.</p><p lang="en">I’m interested in who an audience is, what problem they want to solve, and how to explain a product’s value clearly. I like turning a broad idea into a message and content that speak to the people it’s meant for.</p></article>
 <article class="tile"><h3><span lang="ar">الأجهزة والكمبيوتر</span><span lang="en">Computers &amp; hardware</span></h3><p lang="ar">أحب أشتغل على أجهزة الكمبيوتر وأفهم العلاقة بين القطع، توافقها، والأداء اللي تقدّمه في الاستخدام اليومي. يهمني اختيار الإعداد اللي يناسب الاستخدام وفهم سبب المشكلة لما شي ما يشتغل مثل المتوقع.</p><p lang="en">I enjoy working with computers and understanding how component compatibility and software choices shape everyday performance. I’m curious about choosing a setup for the job and figuring out what’s wrong when it behaves unexpectedly.</p></article>
 <article class="tile"><h3><span lang="ar">التصوير</span><span lang="en">Photography</span></h3><p lang="ar">في التصوير أحب أراقب كيف يغيّر الضوء والزاوية والتكوين إحساس المشهد نفسه. شدّني كيف التغيير البسيط في مكان الوقوف أو توقيت اللقطة ممكن يبيّن تفصيل ما كان واضح قبل.</p><p lang="en">I’m drawn to how light, perspective, and composition change the feeling of the same scene. A small change in where I stand or when I take the shot can bring out a detail I might otherwise miss.</p></article>
 <article class="tile"><h3><span lang="ar">الذكاء الاصطناعي</span><span lang="en">Artificial intelligence</span></h3><p lang="ar">أحب أجرّب الذكاء الاصطناعي في التعلّم، ترتيب الأفكار وتطوير مسودات المحتوى. يهمني أعرف متى تختصر الأداة خطوة فعلًا، وكيف أراجع النتيجة وأعدّلها لين تصير مناسبة للمهمة.</p><p lang="en">I experiment with AI tools for learning, organizing ideas, and shaping early content drafts. I’m interested in where a tool actually saves a step, and how to review and refine the result for the task at hand.</p></article>
 </div></section>
-<section class="section split" id="courses"><h2><span lang="ar">الدورات والشهادات</span><span lang="en">Courses &amp; certificates</span></h2><div class="list">
+<section class="section split" id="courses" data-page="courses"><h2><span lang="ar">الدورات والشهادات</span><span lang="en">Courses &amp; certificates</span></h2><div class="list">
 <article class="tile"><h3>Power BI</h3><p lang="ar">دورة في تحليل البيانات وعرضها بصريًا باستخدام Power BI. اللي يهمّني في المجال هو تحويل الأرقام إلى تقرير يجاوب على سؤال واضح، مثل أي قناة تسويقية أداؤها أفضل خلال فترة محددة.</p><p lang="en">A course in analyzing and visualizing data with Power BI. What interests me is turning numbers into a report that answers a clear question, such as which marketing channel performed better over a given period.</p></article>
 <article class="tile"><h3><span lang="ar">الريادة والابتكار التسويقي</span><span lang="en">Entrepreneurship &amp; marketing innovation</span></h3><p lang="ar">دورة تربط التفكير الريادي بتطوير الأفكار التسويقية. يهمني فيها كيف تبدأ من احتياج عند الجمهور، ثم توضّح قيمة الفكرة وطريقة تقديمها له.</p><p lang="en">A course connecting entrepreneurial thinking with developing marketing ideas. I’m interested in starting with an audience need, then defining the idea’s value and how to communicate it.</p></article>
 </div></section>
-<section class="section split" id="projects"><h2><span lang="ar">مشاريعي</span><span lang="en">Projects</span></h2><a class="feature" href="https://8pog.github.io/github-bookmark-library/"><h3><span lang="ar">مكتبة GitHub</span><span lang="en">GitHub Library</span></h3><p lang="ar">جمعت المشاريع اللي لفتت انتباهي في مكان واحد، وصنّفتها عشان يسهل اكتشاف أدوات جديدة. تقدر تبحث بالاسم أو الوصف، وتقرأ بالعربي شو بتعمل الأداة قبل ما تفتح مستودعها.</p><p lang="en">I put projects that caught my interest in one place and grouped them into categories. You can search by name or description and read what a tool does in Arabic before opening its repository.</p><span class="project-action" lang="ar">افتح مكتبة GitHub</span><span class="project-action" lang="en">Open the GitHub Library</span></a></section>
-<section class="section split" id="contact"><h2><span lang="ar">تواصل معي</span><span lang="en">Find me online</span></h2><div class="social"><a href="https://x.com/_8pog">X</a><a href="https://www.instagram.com/_8pog/">Instagram</a><a href="https://github.com/8pog">GitHub</a></div></section>
+<section class="section split" id="projects" data-page="projects"><h2><span lang="ar">مشاريعي</span><span lang="en">Projects</span></h2><a class="feature" href="https://8pog.github.io/github-bookmark-library/"><h3><span lang="ar">مكتبة GitHub</span><span lang="en">GitHub Library</span></h3><p lang="ar">جمعت المشاريع اللي لفتت انتباهي في مكان واحد، وصنّفتها عشان يسهل اكتشاف أدوات جديدة. تقدر تبحث بالاسم أو الوصف، وتقرأ بالعربي شو بتعمل الأداة قبل ما تفتح مستودعها.</p><p lang="en">I put projects that caught my interest in one place and grouped them into categories. You can search by name or description and read what a tool does in Arabic before opening its repository.</p><span class="project-action" lang="ar">افتح مكتبة GitHub</span><span class="project-action" lang="en">Open the GitHub Library</span></a></section>
+<section class="section split" id="hardware" data-page="hardware">
+  <h2><span lang="ar">الأجهزة والكمبيوتر</span><span lang="en">Computers &amp; hardware</span></h2>
+  <div class="list">
+    <article class="tile"><h3><span lang="ar">القطع والتوافق</span><span lang="en">Components &amp; compatibility</span></h3><p lang="ar">أحب أفهم كيف تتكامل قطع الكمبيوتر، وكيف يختلف اختيار المعالج والذاكرة والتخزين حسب طريقة استخدام الجهاز.</p><p lang="en">I enjoy understanding how components fit together and how CPU, memory, and storage choices depend on what the computer is used for.</p></article>
+    <article class="tile"><h3><span lang="ar">الأداء وحلّ المشاكل</span><span lang="en">Performance &amp; troubleshooting</span></h3><p lang="ar">لما يبطّئ جهاز أو ما يشتغل مثل المتوقع، يهمني أعرف متى تظهر المشكلة وأميّز بين أسبابها المحتملة قبل تغيير القطع أو الإعدادات.</p><p lang="en">When a computer slows down or behaves unexpectedly, I’m interested in when the issue appears and how to narrow down the cause before changing hardware or settings.</p></article>
+  </div>
+</section>
+<section class="section split" id="contact" data-page="home"><h2><span lang="ar">تواصل معي</span><span lang="en">Find me online</span></h2><div class="social"><a href="https://x.com/_8pog">X</a><a href="https://www.instagram.com/_8pog/">Instagram</a><a href="https://github.com/8pog">GitHub</a></div></section>
 </main><footer><div class="wrap"><bdi>NAR</bdi></div></footer>
 <script>
 const root=document.documentElement;
@@ -157,6 +179,7 @@ function render(lang,mode){
   const arabic=lang==='ar';
   root.lang=lang;
   root.dir=arabic?'rtl':'ltr';
+  document.querySelector('#site-nav').setAttribute('aria-label',arabic?'التنقل الرئيسي':'Main navigation');
   root.dataset.theme=mode;
   document.title=arabic?'NAR — الموقع الشخصي':'NAR — Personal Site';
   document.querySelector('meta[name="theme-color"]').content=mode==='dark'?'#12100f':'#ffffff';
@@ -200,5 +223,22 @@ if(!reduce.matches){
   },{threshold:.12});
   document.querySelectorAll('.section').forEach(section=>reveals.observe(section));
 }
+
+const destinations=new Set(['home','projects','courses','hardware']);
+const panels=document.querySelectorAll('[data-page]');
+const navLinks=document.querySelectorAll('#site-nav [data-destination]');
+function syncPage(changed=false){
+  const hash=location.hash.slice(1);
+  const page=destinations.has(hash)?hash:'home';
+  for(const panel of panels)panel.hidden=panel.dataset.page!==page;
+  for(const link of navLinks){
+    if(link.dataset.destination===page)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  if(changed&&destinations.has(hash))window.scrollTo({top:0,behavior:'instant'});
+  if(changed&&page!=='home')film.pause();
+}
+syncPage();
+window.addEventListener('hashchange',()=>syncPage(true));
 </script>
 </body></html>

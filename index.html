@@ -148,6 +148,25 @@ main [hidden]{display:none}
 .detail-card[open] .card-more::after{transform:rotate(225deg)}
 .card-body{border-top:1px solid var(--line);padding:15px 17px 19px}.card-body p{margin:0;max-width:62ch}.card-body a{display:inline-block;margin-top:12px;color:var(--accent);font-weight:700}
 @media(max-width:620px){.showcase-grid{grid-template-columns:minmax(0,1fr)}.showcase{padding:14px}.card-art{aspect-ratio:2.1}}
+
+.embers { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:2; }
+.embers i { display:none; position:absolute; left:var(--x); top:var(--y); width:3px; height:3px; border-radius:50%; background:var(--accent); box-shadow:0 0 6px var(--orange); }
+.section-icon { display:inline-grid; place-items:center; width:1.42em; height:1.42em; margin-inline-end:.4em; border:1px solid var(--line); border-radius:.35em; color:var(--accent); font:600 .8em/1 monospace; vertical-align:middle; }
+@media (prefers-reduced-motion:no-preference) {
+  .embers i { display:block; animation:ember-rise var(--period) var(--delay) linear infinite; }
+  @keyframes ember-rise { 0%,100% {opacity:0} 20%,70% {opacity:.45} from {transform:translate(0,36px)} to {transform:translate(22px,-78px)} }
+  .in-view { animation:arrive .48s cubic-bezier(.2,.72,.25,1) backwards; animation-delay:var(--stagger,0ms); }
+  @keyframes arrive { from {opacity:.38; transform:translateY(var(--entry,14px))} }
+  .in-view .section-icon { animation:icon-pop .48s ease-out backwards; }
+  @keyframes icon-pop { from {opacity:0;transform:scale(.65) rotate(-12deg)} 70% {transform:scale(1.07)} }
+  .detail-card[open] .card-body { animation:arrive .27s ease-out; }
+  .card-art::after { transition:scale .35s ease; transform-origin:center top; }
+  .card-more::after { transition:transform .24s ease; }
+  .cta,.social a,.prefs button,#site-nav a,.detail-card { transition:translate .18s ease,border-color .2s,background-color .2s; }
+  :is(.cta,.prefs button,.social a,#site-nav a,summary):active { translate:0 2px; }
+  @media (hover:hover) { .detail-card:hover,.social a:hover,.cta:hover { translate:0 -3px; } .detail-card:hover .card-art::after { scale:1.025; } }
+  @media (max-width:650px) { .embers i:nth-child(n+8) {display:none} }
+}
 </style>
 </head>
 <body>
@@ -241,15 +260,39 @@ filmToggle.addEventListener('click',()=>{
 new IntersectionObserver(([entry])=>{filmVisible=entry.isIntersecting;syncFilm();},{threshold:.15}).observe(film);
 document.addEventListener('visibilitychange',syncFilm);
 reduce.addEventListener('change',()=>{filmEnabled=!reduce.matches;syncFilm();});
-if(!reduce.matches){
-  const reveals=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-      if(!entry.isIntersecting)continue;
-      if(!reduce.matches){entry.target.animate([{opacity:.76,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:460,easing:'cubic-bezier(.2,.75,.23,1)'});}
-      reveals.unobserve(entry.target);
-    }
-  },{threshold:.12});
-  document.querySelectorAll('.section').forEach(section=>reveals.observe(section));
+const embers = document.createElement('div');
+embers.className = 'embers';
+embers.setAttribute('aria-hidden', 'true');
+for (let i = 0; i < 18; i++) {
+  const spark = document.createElement('i');
+  spark.style.setProperty('--x', ((i * 37 + 3) % 100) + '%');
+  spark.style.setProperty('--y', ((i * 61 + 9) % 100) + '%');
+  spark.style.setProperty('--period', (5 + i % 5) + 's');
+  spark.style.setProperty('--delay', (-i * 1.37) + 's');
+  embers.append(spark);
+}
+document.body.append(embers);
+const sectionIcons = {interests:'✦', projects:'⌘', courses:'▤', hardware:'▦', contact:'↗'};
+for (const [id, symbol] of Object.entries(sectionIcons)) {
+  const icon = document.createElement('span');
+  icon.className = 'section-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = symbol;
+  document.querySelector('#' + id + ' h2').prepend(icon);
+}
+const reveals = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const fromAbove = entry.boundingClientRect.top < 0;
+    if (!entry.isIntersecting) entry.target.style.setProperty('--entry', fromAbove ? '-14px' : '14px');
+    entry.target.classList.toggle('in-view', entry.isIntersecting);
+  }
+});
+for (const element of document.querySelectorAll('.hero-copy, .section h2, .tile, .detail-card, .social a, footer .wrap')) {
+  if (element.matches('.tile,.detail-card,.social a')) {
+    const position = Array.from(element.parentElement.children).indexOf(element);
+    element.style.setProperty('--stagger', (position % 4 * 45) + 'ms');
+  }
+  reveals.observe(element);
 }
 
 const destinations=new Set(['home','projects','courses','hardware']);

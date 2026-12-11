@@ -128,6 +128,26 @@ main [hidden]{display:none}
  .section.split{padding:18px;margin-bottom:12px}
 }
 @media(max-width:355px){#site-nav a{font-size:.78rem}}
+
+.showcase{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:clamp(18px,4vw,42px)}
+.showcase h2{margin-bottom:clamp(16px,3vw,28px)}
+.showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+#projects .showcase-grid{grid-template-columns:minmax(0,38rem)}
+.detail-card{background:var(--bg);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.detail-card summary{cursor:pointer;display:block;list-style:none}
+.detail-card summary::-webkit-details-marker{display:none}
+.detail-card summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.detail-card:hover,.detail-card[open]{border-color:var(--accent)}
+.card-art{display:block;position:relative;overflow:hidden;aspect-ratio:2.25;background:#24140c}
+.card-art::after{content:'';display:block;position:absolute;inset:50% 0 auto;transform:translateY(-50%);aspect-ratio:1;background-image:url('nar-card-art.webp');background-size:300% 200%;background-position:var(--cell)}
+.art-project{--cell:0% 0%}.art-data{--cell:50% 0%}.art-marketing{--cell:100% 0%}.art-parts{--cell:0% 100%}.art-performance{--cell:50% 100%}
+.card-heading{display:grid;gap:5px;padding:15px 17px}.card-heading strong{font-size:clamp(1.14rem,2vw,1.5rem);line-height:1.3}
+.card-summary,.card-body p{color:var(--soft)}
+.card-more{display:flex;align-items:center;gap:9px;color:var(--accent);font-weight:700;min-height:30px}
+.card-more::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.detail-card[open] .card-more::after{transform:rotate(225deg)}
+.card-body{border-top:1px solid var(--line);padding:15px 17px 19px}.card-body p{margin:0;max-width:62ch}.card-body a{display:inline-block;margin-top:12px;color:var(--accent);font-weight:700}
+@media(max-width:620px){.showcase-grid{grid-template-columns:minmax(0,1fr)}.showcase{padding:14px}.card-art{aspect-ratio:2.1}}
 </style>
 </head>
 <body>
@@ -155,18 +175,26 @@ main [hidden]{display:none}
 <article class="tile"><h3><span lang="ar">التصوير</span><span lang="en">Photography</span></h3><p lang="ar">في التصوير أحب أراقب كيف يغيّر الضوء والزاوية والتكوين إحساس المشهد نفسه. شدّني كيف التغيير البسيط في مكان الوقوف أو توقيت اللقطة ممكن يبيّن تفصيل ما كان واضح قبل.</p><p lang="en">I’m drawn to how light, perspective, and composition change the feeling of the same scene. A small change in where I stand or when I take the shot can bring out a detail I might otherwise miss.</p></article>
 <article class="tile"><h3><span lang="ar">الذكاء الاصطناعي</span><span lang="en">Artificial intelligence</span></h3><p lang="ar">أحب أجرّب الذكاء الاصطناعي في التعلّم، ترتيب الأفكار وتطوير مسودات المحتوى. يهمني أعرف متى تختصر الأداة خطوة فعلًا، وكيف أراجع النتيجة وأعدّلها لين تصير مناسبة للمهمة.</p><p lang="en">I experiment with AI tools for learning, organizing ideas, and shaping early content drafts. I’m interested in where a tool actually saves a step, and how to review and refine the result for the task at hand.</p></article>
 </div></section>
-<section class="section split" id="courses" data-page="courses"><h2><span lang="ar">الدورات والشهادات</span><span lang="en">Courses &amp; certificates</span></h2><div class="list">
-<article class="tile"><h3>Power BI</h3><p lang="ar">دورة في تحليل البيانات وعرضها بصريًا باستخدام Power BI. اللي يهمّني في المجال هو تحويل الأرقام إلى تقرير يجاوب على سؤال واضح، مثل أي قناة تسويقية أداؤها أفضل خلال فترة محددة.</p><p lang="en">A course in analyzing and visualizing data with Power BI. What interests me is turning numbers into a report that answers a clear question, such as which marketing channel performed better over a given period.</p></article>
-<article class="tile"><h3><span lang="ar">الريادة والابتكار التسويقي</span><span lang="en">Entrepreneurship &amp; marketing innovation</span></h3><p lang="ar">دورة تربط التفكير الريادي بتطوير الأفكار التسويقية. يهمني فيها كيف تبدأ من احتياج عند الجمهور، ثم توضّح قيمة الفكرة وطريقة تقديمها له.</p><p lang="en">A course connecting entrepreneurial thinking with developing marketing ideas. I’m interested in starting with an audience need, then defining the idea’s value and how to communicate it.</p></article>
-</div></section>
-<section class="section split" id="projects" data-page="projects"><h2><span lang="ar">مشاريعي</span><span lang="en">Projects</span></h2><a class="feature" href="https://8pog.github.io/github-bookmark-library/"><h3><span lang="ar">مكتبة GitHub</span><span lang="en">GitHub Library</span></h3><p lang="ar">جمعت المشاريع اللي لفتت انتباهي في مكان واحد، وصنّفتها عشان يسهل اكتشاف أدوات جديدة. تقدر تبحث بالاسم أو الوصف، وتقرأ بالعربي شو بتعمل الأداة قبل ما تفتح مستودعها.</p><p lang="en">I put projects that caught my interest in one place and grouped them into categories. You can search by name or description and read what a tool does in Arabic before opening its repository.</p><span class="project-action" lang="ar">افتح مكتبة GitHub</span><span class="project-action" lang="en">Open the GitHub Library</span></a></section>
-<section class="section split" id="hardware" data-page="hardware">
-  <h2><span lang="ar">الأجهزة والكمبيوتر</span><span lang="en">Computers &amp; hardware</span></h2>
-  <div class="list">
-    <article class="tile"><h3><span lang="ar">القطع والتوافق</span><span lang="en">Components &amp; compatibility</span></h3><p lang="ar">أحب أفهم كيف تتكامل قطع الكمبيوتر، وكيف يختلف اختيار المعالج والذاكرة والتخزين حسب طريقة استخدام الجهاز.</p><p lang="en">I enjoy understanding how components fit together and how CPU, memory, and storage choices depend on what the computer is used for.</p></article>
-    <article class="tile"><h3><span lang="ar">الأداء وحلّ المشاكل</span><span lang="en">Performance &amp; troubleshooting</span></h3><p lang="ar">لما يبطّئ جهاز أو ما يشتغل مثل المتوقع، يهمني أعرف متى تظهر المشكلة وأميّز بين أسبابها المحتملة قبل تغيير القطع أو الإعدادات.</p><p lang="en">When a computer slows down or behaves unexpectedly, I’m interested in when the issue appears and how to narrow down the cause before changing hardware or settings.</p></article>
-  </div>
-</section>
+<section class="section showcase" id="courses" data-page="courses"><h2><span lang="ar">الدورات والشهادات</span><span lang="en">Courses &amp; certificates</span></h2><div class="showcase-grid"><details class="detail-card">
+<summary><span class="card-art art-data" aria-hidden="true"></span><span class="card-heading"><strong><span lang="ar">Power BI</span><span lang="en">Power BI</span></strong><span class="card-summary"><span lang="ar">تحليل البيانات وعرضها بصريًا.</span><span lang="en">Data analysis and visualization.</span></span><span class="card-more"><span lang="ar">التفاصيل</span><span lang="en">Details</span></span></span></summary>
+<div class="card-body"><p lang="ar">دورة في تحليل البيانات باستخدام Power BI. من التطبيقات اللي تهمني تحويل الأرقام إلى تقرير يجاوب على سؤال واضح، مثل مقارنة أداء القنوات التسويقية خلال فترة محددة.</p><p lang="en">A course in data analysis with Power BI. One application that interests me is turning numbers into a report that answers a clear question, such as how marketing channels performed over a given period.</p></div>
+</details>
+<details class="detail-card">
+<summary><span class="card-art art-marketing" aria-hidden="true"></span><span class="card-heading"><strong><span lang="ar">الريادة والابتكار التسويقي</span><span lang="en">Entrepreneurship &amp; marketing innovation</span></strong><span class="card-summary"><span lang="ar">تطوير الأفكار التسويقية من احتياج الجمهور.</span><span lang="en">Developing marketing ideas around audience needs.</span></span><span class="card-more"><span lang="ar">التفاصيل</span><span lang="en">Details</span></span></span></summary>
+<div class="card-body"><p lang="ar">دورة تربط التفكير الريادي بتطوير الأفكار التسويقية. يهمني فيها كيف تبدأ من مشكلة عند الجمهور، تحدد قيمة الفكرة، وتصيغ رسالة توضّحها للناس.</p><p lang="en">A course connecting entrepreneurial thinking with marketing ideas. I’m interested in starting from an audience problem, defining the value of the idea, and communicating it clearly.</p></div>
+</details></div></section>
+<section class="section showcase" id="projects" data-page="projects"><h2><span lang="ar">مشاريعي</span><span lang="en">Projects</span></h2><div class="showcase-grid"><details class="detail-card">
+<summary><span class="card-art art-project" aria-hidden="true"></span><span class="card-heading"><strong><span lang="ar">مكتبة GitHub</span><span lang="en">GitHub Library</span></strong><span class="card-summary"><span lang="ar">دليل قابل للبحث للأدوات مفتوحة المصدر.</span><span lang="en">A searchable directory of open-source tools.</span></span><span class="card-more"><span lang="ar">التفاصيل</span><span lang="en">Details</span></span></span></summary>
+<div class="card-body"><p lang="ar">جمعت المشاريع اللي لفتت انتباهي وصنّفتها حسب الاستخدام. تقدر تبحث بالاسم أو الوصف، وتقرأ شرحًا عربيًا عن الأداة قبل فتح مستودعها.</p><p lang="en">I grouped projects that caught my attention by use. Search by name or description, then read what each tool does in Arabic before opening its repository.</p><a href="https://8pog.github.io/github-bookmark-library/"><span lang="ar">افتح مكتبة GitHub</span><span lang="en">Open the GitHub Library</span></a></div>
+</details></div></section>
+<section class="section showcase" id="hardware" data-page="hardware"><h2><span lang="ar">الأجهزة والكمبيوتر</span><span lang="en">Computers &amp; hardware</span></h2><div class="showcase-grid"><details class="detail-card">
+<summary><span class="card-art art-parts" aria-hidden="true"></span><span class="card-heading"><strong><span lang="ar">القطع والتوافق</span><span lang="en">Components &amp; compatibility</span></strong><span class="card-summary"><span lang="ar">اختيار القطع حسب استخدام الجهاز.</span><span lang="en">Choosing parts based on how the computer will be used.</span></span><span class="card-more"><span lang="ar">التفاصيل</span><span lang="en">Details</span></span></span></summary>
+<div class="card-body"><p lang="ar">أهتم بتوافق المعالج واللوحة الأم والذاكرة والتخزين، وكيف يتغير الاختيار حسب الاستخدام. تجميعة للتصوير والمونتاج مثلًا لها أولويات مختلفة عن جهاز للاستخدام اليومي.</p><p lang="en">I’m interested in how CPUs, motherboards, memory, and storage fit together. A computer for photo and video editing, for example, has different priorities from an everyday machine.</p></div>
+</details>
+<details class="detail-card">
+<summary><span class="card-art art-performance" aria-hidden="true"></span><span class="card-heading"><strong><span lang="ar">الأداء وحلّ المشاكل</span><span lang="en">Performance &amp; troubleshooting</span></strong><span class="card-summary"><span lang="ar">تضييق الاحتمالات لما الجهاز يبطّئ.</span><span lang="en">Narrowing down possible causes when a computer slows down.</span></span><span class="card-more"><span lang="ar">التفاصيل</span><span lang="en">Details</span></span></span></summary>
+<div class="card-body"><p lang="ar">أحب أعرف متى تظهر المشكلة وأقارن بين الأسباب المحتملة، مثل الحرارة أو ضغط الذاكرة أو إعدادات البرامج، قبل ما أقرر شو أغيّر.</p><p lang="en">I like identifying when an issue occurs and comparing possible causes, such as temperature, memory pressure, or software settings, before deciding what to change.</p></div>
+</details></div></section>
 <section class="section split" id="contact" data-page="home"><h2><span lang="ar">تواصل معي</span><span lang="en">Find me online</span></h2><div class="social"><a href="https://x.com/_8pog">X</a><a href="https://www.instagram.com/_8pog/">Instagram</a><a href="https://github.com/8pog">GitHub</a></div></section>
 </main><footer><div class="wrap"><bdi>NAR</bdi></div></footer>
 <script>

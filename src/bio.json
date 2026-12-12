@@ -1,0 +1,134 @@
+{
+  "intro": [
+    "Marketing makes me think about people and the message. Computers make me think about how things work. In between, I like experimenting with AI tools and noticing light and detail through photography.",
+    "التسويق يخلّيني أفكّر في الناس والرسالة، والكمبيوتر يخلّيني أفكّر في كيف تشتغل الأشياء. بين الاثنين، ألقى مساحة أجرّب فيها أدوات الذكاء الاصطناعي، وأنتبه للضوء والتفاصيل من خلال التصوير."
+  ],
+  "interests": [
+    [
+      [
+        "Marketing",
+        "التسويق"
+      ],
+      [
+        "I’m interested in who an audience is, what problem they want to solve, and how to explain a product’s value clearly. I like turning a broad idea into a message and content that speak to the people it’s meant for.",
+        "أهتم بفهم مين الجمهور، وشو المشكلة اللي يحاول يحلّها، وكيف ممكن نشرح له قيمة المنتج بكلام واضح. يعجبني الجزء اللي يحوّل الفكرة من وصف عام إلى رسالة ومحتوى يناسبون الناس اللي نبي نوصل لهم."
+      ]
+    ],
+    [
+      [
+        "Computers & hardware",
+        "الأجهزة والكمبيوتر"
+      ],
+      [
+        "I enjoy working with computers and understanding how component compatibility and software choices shape everyday performance. I’m curious about choosing a setup for the job and figuring out what’s wrong when it behaves unexpectedly.",
+        "أحب أشتغل على أجهزة الكمبيوتر وأفهم العلاقة بين القطع، توافقها، والأداء اللي تقدّمه في الاستخدام اليومي. يهمني اختيار الإعداد اللي يناسب الاستخدام وفهم سبب المشكلة لما شي ما يشتغل مثل المتوقع."
+      ]
+    ],
+    [
+      [
+        "Photography",
+        "التصوير"
+      ],
+      [
+        "I’m drawn to how light, perspective, and composition change the feeling of the same scene. A small change in where I stand or when I take the shot can bring out a detail I might otherwise miss.",
+        "في التصوير أحب أراقب كيف يغيّر الضوء والزاوية والتكوين إحساس المشهد نفسه. شدّني كيف التغيير البسيط في مكان الوقوف أو توقيت اللقطة ممكن يبيّن تفصيل ما كان واضح قبل."
+      ]
+    ],
+    [
+      [
+        "Artificial intelligence",
+        "الذكاء الاصطناعي"
+      ],
+      [
+        "I experiment with AI tools for learning, organizing ideas, and shaping early content drafts. I’m interested in where a tool actually saves a step, and how to review and refine the result for the task at hand.",
+        "أحب أجرّب الذكاء الاصطناعي في التعلّم، ترتيب الأفكار وتطوير مسودات المحتوى. يهمني أعرف متى تختصر الأداة خطوة فعلًا، وكيف أراجع النتيجة وأعدّلها لين تصير مناسبة للمهمة."
+      ]
+    ]
+  ],
+  "courses": [
+    [
+      [
+        "Power BI",
+        "Power BI"
+      ],
+      [
+        "A course in data analysis with Power BI. One application that interests me is turning numbers into a report that answers a clear question, such as how marketing channels performed over a given period.",
+        "دورة في تحليل البيانات باستخدام Power BI. من التطبيقات اللي تهمني تحويل الأرقام إلى تقرير يجاوب على سؤال واضح، مثل مقارنة أداء القنوات التسويقية خلال فترة محددة."
+      ]
+    ],
+    [
+      [
+        "Entrepreneurship & marketing innovation",
+        "الريادة والابتكار التسويقي"
+      ],
+      [
+        "A course connecting entrepreneurial thinking with marketing ideas. I’m interested in starting from an audience problem, defining the value of the idea, and communicating it clearly.",
+        "دورة تربط التفكير الريادي بتطوير الأفكار التسويقية. يهمني فيها كيف تبدأ من مشكلة عند الجمهور، تحدد قيمة الفكرة، وتصيغ رسالة توضّحها للناس."
+      ]
+    ]
+  ],
+  "hardware": [
+    [
+      [
+        "Components & compatibility",
+        "القطع والتوافق"
+      ],
+      [
+        "I’m interested in how CPUs, motherboards, memory, and storage fit together. A computer for photo and video editing, for example, has different priorities from an everyday machine.",
+        "أهتم بتوافق المعالج واللوحة الأم والذاكرة والتخزين، وكيف يتغير الاختيار حسب الاستخدام. تجميعة للتصوير والمونتاج مثلًا لها أولويات مختلفة عن جهاز للاستخدام اليومي."
+      ]
+    ],
+    [
+      [
+        "Performance & troubleshooting",
+        "الأداء وحلّ المشاكل"
+      ],
+      [
+        "I like identifying when an issue occurs and comparing possible causes, such as temperature, memory pressure, or software settings, before deciding what to change.",
+        "أحب أعرف متى تظهر المشكلة وأقارن بين الأسباب المحتملة، مثل الحرارة أو ضغط الذاكرة أو إعدادات البرامج، قبل ما أقرر شو أغيّر."
+      ]
+    ]
+  ],
+  "tools": [
+    [
+      [
+        "File Explorer Configuration",
+        "تخصيص مستكشف الملفات"
+      ],
+      [
+        "Adjust the layout, navigation pane, compact view, and context menus in Windows File Explorer.",
+        "اضبط ترتيب مستكشف الملفات وعناصر شريط التنقّل والعرض المضغوط وقوائم النقر بالزر الأيمن."
+      ]
+    ],
+    [
+      [
+        "System Tweaker",
+        "ضبط إعدادات النظام"
+      ],
+      [
+        "Find power plans, background app settings, and system cleanup options in one place.",
+        "اجمع إعدادات خطط الطاقة وتطبيقات الخلفية وخيارات تنظيف النظام في مكان واحد."
+      ]
+    ],
+    [
+      [
+        "Bloatware Remover",
+        "إزالة التطبيقات المسبقة"
+      ],
+      [
+        "Review preinstalled Windows apps and choose which ones to remove.",
+        "راجع تطبيقات ويندوز المثبّتة مسبقًا واختر التطبيقات اللي بدك تزيلها."
+      ]
+    ],
+    [
+      [
+        "Windows AI Manager",
+        "إدارة الذكاء الاصطناعي في ويندوز"
+      ],
+      [
+        "Manage built-in AI features such as Copilot and Recall according to how you use Windows.",
+        "تحكّم بميزات الذكاء الاصطناعي المدمجة مثل Copilot وRecall حسب طريقة استخدامك لويندوز."
+      ]
+    ]
+  ]
+}

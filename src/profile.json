@@ -1,0 +1,12 @@
+{
+ "updated":"2026-12-11",
+ "now":["I’m organizing open-source tools in my GitHub library and building this new home for my projects.","أرتّب أدوات مفتوحة المصدر في مكتبتي على GitHub وأطوّر هذا الموقع ليجمع مشاريعي."],
+ "socials":[["Github","8pog","https://github.com/8pog"],["Instagram","_8pog","https://www.instagram.com/_8pog/"],["X","_8pog","https://x.com/_8pog"],["Discord","8pog",""],["Steam","! ナル","https://steamcommunity.com/profiles/76561199822552698/"]],
+ "playlist":"https://open.spotify.com/playlist/2pQZuVYhq0ocTcsgCEQf6U",
+ "steam":[["12","badges","Badges","الشارات"],["6","awards","Awards","الجوائز"],["30","myworkshopfiles","Workshop items","عناصر الورشة"],["15","images","Artwork","أعمال فنية"],["59","screenshots","Screenshots","لقطات الشاشة"]],
+ "projects":[
+ {"id":"library","name":"NAR GitHub Library","kind":["Web","ويب"],"tech":"HTML · CSS · JavaScript","repo":"github-bookmark-library","date":"2026-12-11","url":"https://8pog.github.io/github-bookmark-library/","summary":["A searchable collection of open-source tools, with Arabic guides.","دليل قابل للبحث لأدوات مفتوحة المصدر مع شروحات بالعربية."],"detail":["I group projects by what they help you do. Search by name or description, then read my Arabic overview before opening the repository.","جمعت المشاريع اللي لفتت انتباهي وصنّفتها حسب الاستخدام. ابحث بالاسم أو الوصف واقرأ الشرح العربي قبل فتح المستودع."]},
+ {"id":"hub","name":"Abu Nar Overpowered Hub","kind":["Software","برامج"],"tech":"Windows · Python · CustomTkinter","repo":"Nar-Overpowered","date":"2026-09-01","release":"1.1","summary":["Four Windows utilities in one bilingual desktop app.","أربع أدوات لإدارة ويندوز في تطبيق واحد بالعربية والإنجليزية."],"detail":["Choose a module, review the settings and apply only the changes you need. System changes require administrator access. See the official release and repository before installing.","اختر الأداة وراجع الإعدادات وحدّد فقط التغييرات التي تحتاجها. يتطلب تعديل النظام صلاحيات المسؤول. راجع المستودع والإصدار الرسمي قبل التثبيت."]},
+ {"id":"portfolio","name":"ABU NAR V2.0","kind":["Web","ويب"],"tech":"HTML · CSS · JavaScript · Node.js","repo":"nar-portfolio","date":"2026-12-11","summary":["My digital home for projects, interests and music.","مساحتي الرقمية للمشاريع والاهتمامات والموسيقى."],"detail":["A bilingual portfolio with a persistent player, keyboard commands and static pages. The repository link points to the public project.","موقع شخصي بلغتين مع مشغّل مستمر وأوامر لوحة مفاتيح وصفحات ثابتة. رابط المستودع يشير إلى المشروع العام."]}
+ ]
+}

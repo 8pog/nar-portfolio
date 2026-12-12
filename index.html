@@ -316,6 +316,36 @@ html[dir="rtl"] .welcome-title { letter-spacing:normal; }
 .music-jump a:is(:focus-visible,:hover) { background:var(--panel); }
 .music-jump bdi { color:var(--soft); font-variant-numeric:tabular-nums; }
 #music { scroll-margin-top:16px; }
+
+#welcome-screen { z-index:12; }
+html:has(#welcome-screen[open]):has(#music-dock:not([hidden])) .welcome-content { transform:translateY(clamp(-125px,-22vh,-75px)); }
+#music-dock { position:fixed; z-index:13; bottom:max(10px,env(safe-area-inset-bottom)); right:10px; width:min(370px,calc(100vw - 20px)); background:#1c1410; color:#fff2e9; border:1px solid #865132; border-radius:14px; box-shadow:0 14px 44px #0008; padding:8px; }
+.music-dock-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px; margin:0 4px 6px; }
+.music-dock-bar strong { color:#ffab75; font-size:.92rem; }
+.music-dock-bar strong span { color:#e4c7b5; font-weight:500; margin-inline-start:3px; }
+.music-dock-bar button { min-height:40px; border:1px solid #865132; border-radius:7px; padding:4px 9px; background:#312016; color:#fff2e9; font-size:.85rem; }
+.music-dock-bar button:disabled { opacity:.6; cursor:default; }
+#music-player iframe { margin:0; }
+.playlist-picks { position:relative; overflow:hidden; isolation:isolate; margin-top:24px; padding-top:18px; border-top:1px solid var(--line); }
+.playlist-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px 16px; margin-bottom:12px; }
+.playlist-head a { color:var(--accent); }
+.track-grid { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr)); gap:8px; }
+.track-grid a { display:flex; gap:10px; align-items:center; min-height:66px; color:var(--fg); text-decoration:none; border:1px solid var(--line); border-radius:9px; background:var(--bg); padding:7px; }
+.track-grid a:is(:hover,:focus-visible) { border-color:var(--accent); }
+.track-grid img { flex:0 0 52px; width:52px; height:52px; object-fit:cover; border-radius:5px; background:var(--panel); }
+.track-grid strong,.track-grid small { display:block; overflow-wrap:anywhere; }
+.track-grid small { color:var(--soft); }
+@media (prefers-reduced-motion:no-preference) {
+  .playlist-picks.track-visible li { animation:track-arrive .42s cubic-bezier(.2,.76,.28,1) var(--track-delay) backwards; }
+  .track-grid a { transition:transform .19s ease,border-color .19s ease; }
+  @media(hover:hover) { .track-grid a:hover { transform:translateY(-2px); } }
+  @keyframes track-arrive { from {opacity:.5;transform:translateY(9px)} }
+  .playlist-picks::before { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; background:radial-gradient(circle at 14% 22%,#ff934e80 1px,transparent 2px),radial-gradient(circle at 49% 36%,#ff934e70 1px,transparent 2px),radial-gradient(circle at 85% 17%,#ff934e80 1px,transparent 2px); animation:playlist-embers 6s ease-in-out infinite alternate; }
+  @keyframes playlist-embers { to { transform:translateY(-13px);opacity:.35; } }
+}
+@media (max-height:460px) and (min-width:620px) {
+  html:has(#welcome-screen[open]):has(#music-dock:not([hidden])) .welcome-content { transform:translateX(-21vw); }
+}
 </style>
 </head>
 <body>
@@ -398,12 +428,27 @@ html[dir="rtl"] .welcome-title { letter-spacing:normal; }
   <div class="music-track">
     <div class="music-row">
       <div><h3><bdi>505</bdi></h3><p>Arctic Monkeys</p></div>
-      <button id="music-toggle" type="button" aria-expanded="false" aria-controls="music-player" data-video="qU9mHegkTc4">
+      <button id="music-toggle" type="button" aria-expanded="false" aria-controls="music-dock" data-video="qU9mHegkTc4">
         <span lang="en">Play music</span><span lang="ar">شغّل الموسيقى</span>
       </button>
     </div>
-    <div id="music-player" hidden></div>
     <a class="music-source" href="https://www.youtube.com/watch?v=qU9mHegkTc4" target="_blank" rel="noopener noreferrer"><span lang="en">Listen on YouTube</span><span lang="ar">اسمعها على يوتيوب</span></a>
+    <section class="playlist-picks" aria-labelledby="playlist-title">
+      <div class="playlist-head">
+        <h3 id="playlist-title"><span lang="en">From my Spotify playlist</span><span lang="ar">من قائمتي على سبوتيفاي</span></h3>
+        <a href="https://open.spotify.com/playlist/2pQZuVYhq0ocTcsgCEQf6U"><span lang="en">All 89 tracks on Spotify</span><span lang="ar">الأغاني الـ89 على سبوتيفاي</span></a>
+      </div>
+      <ul class="track-grid">
+        <li style="--track-delay:0ms"><a href="https://open.spotify.com/track/7250RSp7sakMDZoeXuywlx"><img src="https://i.scdn.co/image/ab67616d0000485182815367ee2fc76ed9107d8e" width="64" height="64" alt="" loading="lazy" decoding="async"><span><strong dir="auto">Everything Is Romantic</strong><small dir="auto">Orchestra Club</small></span></a></li>
+        <li style="--track-delay:45ms"><a href="https://open.spotify.com/track/3siwsiaEoU4Kuuc9WKMUy5"><img src="https://i.scdn.co/image/ab67616d000048518aa339341a0b0c813909c831" width="64" height="64" alt="" loading="lazy" decoding="async"><span><strong dir="auto">No One Noticed</strong><small dir="auto">The Marías</small></span></a></li>
+        <li style="--track-delay:90ms"><a href="https://open.spotify.com/track/3GUSidbQwd7xuvU6AQorRh"><img src="https://i.scdn.co/image/ab67616d000048515fb77915b586180b3b41ccbb" width="64" height="64" alt="" loading="lazy" decoding="async"><span><strong dir="auto">Keep on Loving You</strong><small dir="auto">Cigarettes After Sex</small></span></a></li>
+        <li style="--track-delay:135ms"><a href="https://open.spotify.com/track/1oAwsWBovWRIp7qLMGPIet"><img src="https://i.scdn.co/image/ab67616d00004851dfed999f959177dfc4f33cdc" width="64" height="64" alt="" loading="lazy" decoding="async"><span><strong dir="auto">Apocalypse</strong><small dir="auto">Cigarettes After Sex</small></span></a></li>
+        <li style="--track-delay:0ms"><a href="https://open.spotify.com/track/7mDTvYD2ieE4Q28XFziMfJ"><img src="https://i.scdn.co/image/ab67616d000048518324db1ae37be249aed887e7" width="64" height="64" alt="" loading="lazy" decoding="async"><span><strong dir="auto">Cry</strong><small dir="auto">Cigarettes After Sex</small></span></a></li>
+        <li style="--track-delay:45ms"><a href="https://open.spotify.com/track/0BWBQMM52qwQYuJM4pIXUC"><img src="https://i.scdn.co/image/ab67616d00004851ca38fd181224d40898040e30" width="64" height="64" alt="" loading="lazy" decoding="async"><span><strong dir="auto">Special To You</strong><small dir="auto">Nessa Barrett</small></span></a></li>
+        <li style="--track-delay:90ms"><a href="https://open.spotify.com/track/7yNf9YjeO5JXUE3JEBgnYc"><img src="https://i.scdn.co/image/ab67616d000048517b1b6f41c1645af9757d5616" width="64" height="64" alt="" loading="lazy" decoding="async"><span><strong dir="auto">Babydoll</strong><small dir="auto">Dominic Fike</small></span></a></li>
+        <li style="--track-delay:135ms"><a href="https://open.spotify.com/track/6wfb4nI2Vih263JqC8WSoW"><img src="https://i.scdn.co/image/ab67616d00004851d7ddae05b16e763bc82b69a5" width="64" height="64" alt="" loading="lazy" decoding="async"><span><strong dir="auto">M.</strong><small dir="auto">Anıl Emre Daldal</small></span></a></li>
+      </ul>
+    </section>
   </div>
 </section>
 <section class="section split" id="contact" data-page="home"><h2><span lang="ar">تواصل معي</span><span lang="en">Find me online</span></h2><div class="social"><a href="https://x.com/_8pog">X</a><a href="https://www.instagram.com/_8pog/">Instagram</a><a href="https://github.com/8pog">GitHub</a><a href="https://steamcommunity.com/profiles/76561199822552698/">Steam</a><span class="discord-handle" dir="ltr">Discord · <bdi>8pog</bdi></span></div></section>
@@ -465,6 +510,17 @@ html[dir="rtl"] .welcome-title { letter-spacing:normal; }
   </article>
 </section>
 </main><footer><div class="wrap"><span lang="en">Abu Nar</span><span lang="ar">أبو نار</span></div></footer>
+<aside id="music-dock" aria-label="505 · Arctic Monkeys" hidden>
+  <div class="music-dock-bar">
+    <strong><bdi>505</bdi> <span>Arctic Monkeys</span></strong>
+    <div>
+      <button id="music-sound" type="button" disabled><span lang="en">Mute</span><span lang="ar">كتم</span></button>
+      <button id="music-close" type="button"><span lang="en">Close</span><span lang="ar">إغلاق</span></button>
+    </div>
+  </div>
+  <div id="music-player"></div>
+</aside>
+
 <script>
 const root=document.documentElement;
 const language=document.querySelector('#language');
@@ -671,8 +727,116 @@ document.addEventListener('click', async event => {
 
 const welcome = document.querySelector('#welcome-screen');
 const enterSite = document.querySelector('#welcome-enter');
+const welcomeBehind = document.querySelectorAll('header, main, footer');
+const musicToggle = document.querySelector('#music-toggle');
+const musicDock = document.querySelector('#music-dock');
+const musicHost = document.querySelector('#music-player');
+const soundButton = document.querySelector('#music-sound');
+const musicClose = document.querySelector('#music-close');
 let welcomeTimer;
 let welcomeClosing = false;
+let youtubeReady;
+let youtubePlayer;
+let playerReady = false;
+let mutedFallback = false;
+let restoreMusicFocus = false;
+
+function updateSoundButton(muted) {
+  soundButton.querySelector('[lang="en"]').textContent = muted ? 'Unmute' : 'Mute';
+  soundButton.querySelector('[lang="ar"]').textContent = muted ? 'شغّل الصوت' : 'كتم';
+}
+
+function syncMusicToggle(open) {
+  musicToggle.setAttribute('aria-expanded', String(open));
+  musicToggle.querySelector('[lang="en"]').textContent = open ? 'Close player' : 'Play music';
+  musicToggle.querySelector('[lang="ar"]').textContent = open ? 'سكّر المشغّل' : 'شغّل الموسيقى';
+}
+
+function loadYouTubeAPI() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (!youtubeReady) {
+    youtubeReady = new Promise((resolve, reject) => {
+      window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.addEventListener('error', reject, {once:true});
+      document.head.append(script);
+    }).catch(() => { youtubeReady = null; return null; });
+  }
+  return youtubeReady;
+}
+
+function playerIsVisible(frame) {
+  if (document.hidden || musicDock.hidden) return false;
+  const rect = frame.getBoundingClientRect();
+  const visibleWidth = Math.max(0, Math.min(rect.right, innerWidth) - Math.max(rect.left, 0));
+  const visibleHeight = Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0));
+  return visibleWidth * visibleHeight > rect.width * rect.height / 2;
+}
+
+async function openMusic(fromButton = false) {
+  if (!musicDock.hidden) return;
+  restoreMusicFocus = fromButton;
+  mutedFallback = false;
+  musicDock.hidden = false;
+  soundButton.disabled = true;
+  updateSoundButton(false);
+  syncMusicToggle(true);
+  const iframe = document.createElement('iframe');
+  iframe.title = '505 · Arctic Monkeys · YouTube';
+  iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  const parameters = new URLSearchParams({enablejsapi:'1', playsinline:'1', origin:location.origin});
+  iframe.src = 'https://www.youtube-nocookie.com/embed/' + musicToggle.dataset.video + '?' + parameters;
+  musicHost.replaceChildren(iframe);
+  if (fromButton) musicClose.focus({preventScroll:true});
+  const api = await loadYouTubeAPI();
+  if (!api || !iframe.isConnected) return;
+  youtubePlayer = new api.Player(iframe, {events:{
+    onReady: ({target}) => {
+      playerReady = true;
+      soundButton.disabled = false;
+      updateSoundButton(target.isMuted());
+      if (playerIsVisible(iframe)) target.playVideo();
+    },
+    onStateChange: ({target}) => updateSoundButton(target.isMuted()),
+    onAutoplayBlocked: ({target}) => {
+      if (mutedFallback || !playerIsVisible(iframe)) return;
+      mutedFallback = true;
+      target.mute();
+      updateSoundButton(true);
+      target.playVideo();
+    }
+  }});
+}
+
+function closeMusic() {
+  if (musicDock.hidden) return;
+  youtubePlayer?.destroy();
+  youtubePlayer = null;
+  playerReady = false;
+  musicHost.replaceChildren();
+  musicDock.hidden = true;
+  syncMusicToggle(false);
+  if (welcome.open) enterSite.focus({preventScroll:true});
+  else if (restoreMusicFocus && !musicToggle.closest('[hidden]')) musicToggle.focus({preventScroll:true});
+}
+
+soundButton.addEventListener('click', () => {
+  if (!playerReady) return;
+  const muted = youtubePlayer.isMuted();
+  if (muted) {
+    youtubePlayer.unMute();
+    youtubePlayer.playVideo();
+  } else youtubePlayer.mute();
+  updateSoundButton(!muted);
+});
+musicClose.addEventListener('click', closeMusic);
+musicToggle.addEventListener('click', () => musicDock.hidden ? openMusic(true) : closeMusic());
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && playerReady) youtubePlayer.pauseVideo();
+});
 
 async function dismissWelcome(activated = false) {
   if (!welcome.open || welcomeClosing) return;
@@ -686,7 +850,8 @@ async function dismissWelcome(activated = false) {
     welcome.close();
     exit.cancel();
   } else welcome.close();
-  if (activated) {
+  for (const element of welcomeBehind) element.inert = false;
+  if (activated || welcome.contains(document.activeElement)) {
     const homeHeading = document.querySelector('.hero h1');
     homeHeading.tabIndex = -1;
     homeHeading.focus({preventScroll:true});
@@ -694,32 +859,25 @@ async function dismissWelcome(activated = false) {
 }
 
 enterSite.addEventListener('click', () => dismissWelcome(true));
-welcome.addEventListener('cancel', event => {
-  event.preventDefault();
-  dismissWelcome(true);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && welcome.open) dismissWelcome(true);
 });
-if ((!location.hash || location.hash === '#home') && typeof welcome.showModal === 'function') {
-  welcome.showModal();
+if ((!location.hash || location.hash === '#home') && typeof welcome.show === 'function') {
+  welcome.show();
+  for (const element of welcomeBehind) element.inert = true;
+  enterSite.focus({preventScroll:true});
+  openMusic();
   welcomeTimer = setTimeout(dismissWelcome, reduce.matches ? 1700 : 2800);
 }
 
-const musicToggle = document.querySelector('#music-toggle');
-const musicPlayer = document.querySelector('#music-player');
-musicToggle.addEventListener('click', () => {
-  const playing = musicPlayer.hidden;
-  if (playing) {
-    const video = document.createElement('iframe');
-    video.title = '505 · Arctic Monkeys · YouTube';
-    video.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-    video.allowFullscreen = true;
-    video.referrerPolicy = 'strict-origin-when-cross-origin';
-    video.src = 'https://www.youtube-nocookie.com/embed/' + musicToggle.dataset.video + '?autoplay=1&playsinline=1';
-    musicPlayer.append(video);
-  } else musicPlayer.replaceChildren();
-  musicPlayer.hidden = !playing;
-  musicToggle.setAttribute('aria-expanded', String(playing));
-  musicToggle.querySelector('[lang="en"]').textContent = playing ? 'Close player' : 'Play music';
-  musicToggle.querySelector('[lang="ar"]').textContent = playing ? 'سكّر المشغّل' : 'شغّل الموسيقى';
-});
+const playlistPicks = document.querySelector('.playlist-picks');
+if ('IntersectionObserver' in window) {
+  const revealTracks = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    playlistPicks.classList.add('track-visible');
+    revealTracks.disconnect();
+  }, {threshold:.1});
+  revealTracks.observe(playlistPicks);
+}
 </script>
 </body></html>

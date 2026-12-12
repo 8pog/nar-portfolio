@@ -264,6 +264,18 @@ main { view-transition-name:portfolio-content; }
   #menu-open svg { width:16px; }
   #menu-open span { font-size:.85rem; }
 }
+
+.steam-profile-summary { display:flex; align-items:center; justify-content:space-between; gap:16px 28px; flex-wrap:wrap; padding:24px clamp(20px,5vw,55px); border-top:1px solid #394857; }
+.steam-about h3 { margin:0 0 5px; color:#f0f6fc; }
+.steam-about p,.steam-badge small { color:#c4d6e5; margin:0; }
+.steam-badge { display:inline-flex; align-items:center; gap:12px; padding:8px 12px; border:1px solid #50677b; border-radius:8px; text-decoration:none; }
+.steam-badge img { display:block; object-fit:contain; }
+.steam-badge small { display:block; }
+.steam-profile-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr)); gap:1px; margin:0; padding:1px 0 0; list-style:none; background:#394857; }
+.steam-profile-stats a { display:grid; align-content:start; gap:3px; min-height:83px; height:100%; padding:12px 15px; background:#192734; color:#d3e0ec; text-decoration:none; }
+.steam-profile-stats a strong { font-size:1.38rem; color:#f0f6fc; line-height:1.2; font-variant-numeric:tabular-nums; }
+.steam-badge:is(:hover,:focus-visible),.steam-profile-stats a:is(:hover,:focus-visible) { background:#294256; }
+.steam-profile-stats a:focus-visible { outline-offset:-3px; }
 </style>
 </head>
 <body>
@@ -336,6 +348,24 @@ main { view-transition-name:portfolio-content; }
       </div>
       <span class="steam-level"><span lang="en">Level</span><span lang="ar">المستوى</span> <bdi>20</bdi></span>
     </div>
+    <div class="steam-profile-summary">
+      <div class="steam-about">
+        <h3><span lang="en">The Lone Swordsman</span><span lang="ar">السيّاف الوحيد</span></h3>
+        <p lang="en">A quiet blade beneath a moonless sky. Where the embers fade, I remain.</p>
+        <p lang="ar">نصلٌ صامت تحت سماءٍ بلا قمر. حيث يخبو الجمر، أبقى.</p>
+      </div>
+      <a class="steam-badge" href="https://steamcommunity.com/profiles/76561199822552698/gamecards/1836120">
+        <img src="https://shared.fastly.steamstatic.com/community_assets/images/items/1836120/fa1b09e853878ca10b8d11266bec1ceb53eef8c8.png" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <span><strong>Ruthless</strong><small><span lang="en">Featured badge</span><span lang="ar">الشارة المميّزة</span> · <bdi>400 XP</bdi></small></span>
+      </a>
+    </div>
+    <ul class="steam-profile-stats">
+      <li><a href="https://steamcommunity.com/profiles/76561199822552698/badges/"><strong><bdi>12</bdi></strong><span lang="en">Badges</span><span lang="ar">الشارات</span></a></li>
+      <li><a href="https://steamcommunity.com/profiles/76561199822552698/awards/"><strong><bdi>6</bdi></strong><span lang="en">Profile awards</span><span lang="ar">جوائز الحساب</span></a></li>
+      <li><a href="https://steamcommunity.com/profiles/76561199822552698/myworkshopfiles/"><strong><bdi>30</bdi></strong><span lang="en">Workshop items</span><span lang="ar">عناصر الوركشوب</span></a></li>
+      <li><a href="https://steamcommunity.com/profiles/76561199822552698/images/"><strong><bdi>15</bdi></strong><span lang="en">Artwork</span><span lang="ar">الأعمال الفنية</span></a></li>
+      <li><a href="https://steamcommunity.com/profiles/76561199822552698/screenshots/"><strong><bdi>59</bdi></strong><span lang="en">Screenshots</span><span lang="ar">لقطات الشاشة</span></a></li>
+    </ul>
     <div class="steam-profile-bottom">
       <div class="steam-total">
         <strong><bdi>6,342</bdi></strong>

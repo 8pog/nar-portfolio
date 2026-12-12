@@ -132,3 +132,7 @@ fs.writeFileSync(
   `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 · NAR</title><style>body{background:#080808;color:white;text-align:center;font:18px system-ui;padding:10vh 0}h1{font:bold 22vw/1 system-ui;color:#ff6500;margin:0}a{display:inline-block;color:white;margin:16px}</style><h1>404</h1><p>Page not found · <span lang="ar">الصفحة غير موجودة</span></p><a href="${base}">Home</a><a href="${base}ar-index.html">الرئيسية</a><a href="${base}projects.html">Projects</a><a href="${base}index.html#search">Search</a><script>for(const a of document.links)a.href=(location.pathname.startsWith('/nar-portfolio/')?'/nar-portfolio/':'/')+a.pathname.slice(1)+a.hash</script></html>`,
 )
 console.log(urls.length, 'pages built')
+for (const prefix of ['', 'ar-']) {
+  const target = prefix + 'projects.html'
+  fs.writeFileSync(prefix+'portfolio.html', `<!doctype html><html lang="${prefix?'ar':'en'}"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${target}"><title>NAR</title><a href="${target}">${prefix?'المشاريع':'Projects'}</a></html>`)
+}

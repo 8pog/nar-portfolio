@@ -286,9 +286,42 @@ main { view-transition-name:portfolio-content; }
 .tool-suite a { display:inline-block; margin-top:11px; color:var(--accent); min-height:44px; align-content:center; }
 .tool-card { border:1px solid var(--line); border-radius:12px; padding:18px; background:var(--bg); }
 @media(max-width:480px) { .home-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));} .home-actions .cta {grid-column:1/-1;} }
+
+#welcome-screen { position:fixed; inset:0; width:100%; max-width:none; height:100%; max-height:none; margin:0; padding:20px; border:0; color:#fff0e5; background:radial-gradient(ellipse at 50% 100%,#4d2010 0%,transparent 58%),#100c0b; }
+#welcome-screen[open] { display:grid; align-items:center; justify-items:center; }
+#welcome-screen::backdrop { background:#100c0b; }
+html:has(#welcome-screen[open]) { overflow:hidden; }
+.welcome-content { text-align:center; }
+.welcome-title { margin:0 0 clamp(20px,5vw,38px); font-size:clamp(2.4rem,8.5vw,6rem); line-height:1.07; letter-spacing:-.04em; font-weight:700; text-wrap:balance; }
+html[dir="rtl"] .welcome-title { letter-spacing:normal; }
+.welcome-line > * { display:inline-block; }
+.welcome-line strong { color:#ffac76; white-space:nowrap; }
+#welcome-enter,#music-toggle { min-height:44px; padding:8px 15px; border:1px solid #d58a5c; border-radius:8px; background:var(--panel); color:var(--fg); font-weight:600; }
+#welcome-enter { background:#ffab75; color:#261308; }
+#music-toggle:is(:focus-visible,:hover) { border-color:var(--accent); background:var(--bg); }
+.music-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.music-row h3 { margin:0; }
+.music-row p { margin:.15rem 0 0; color:var(--soft); }
+.music-source { display:inline-flex; align-items:center; min-height:44px; margin-top:6px; color:var(--accent); }
+#music-player iframe { display:block; width:100%; aspect-ratio:16/9; min-height:200px; border:0; border-radius:10px; margin-top:14px; }
+@media(prefers-reduced-motion:no-preference) {
+  #welcome-screen[open] .welcome-line > * { animation:welcome-word .67s cubic-bezier(.2,.78,.25,1) backwards; }
+  #welcome-screen[open] .welcome-line > :nth-child(2) { animation-delay:.13s; }
+  #welcome-screen[open] .welcome-line > :nth-child(3) { animation-delay:.26s; }
+  @keyframes welcome-word { from { opacity:0; transform:translateY(.36em); filter:blur(6px); } }
+}
 </style>
 </head>
 <body>
+<dialog id="welcome-screen" aria-labelledby="welcome-title">
+  <div class="welcome-content">
+    <p id="welcome-title" class="welcome-title">
+      <span class="welcome-line" lang="en"><span>Welcome</span> <span>to</span> <strong>Abu Nar</strong></span>
+      <span class="welcome-line" lang="ar"><span>أهلًا</span> <span>في</span> <strong>موقع أبو نار</strong></span>
+    </p>
+    <button id="welcome-enter" type="button" autofocus><span lang="en">Enter site</span><span lang="ar">ادخل الموقع</span></button>
+  </div>
+</dialog>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="#home"><span lang="en">Abu Nar</span><span lang="ar">أبو نار</span></a>
 <button id="menu-open" type="button" aria-haspopup="dialog" aria-controls="site-drawer" aria-expanded="false">
@@ -348,6 +381,19 @@ main { view-transition-name:portfolio-content; }
 <summary><span class="card-art art-performance" aria-hidden="true"></span><span class="card-heading"><strong><span lang="ar">الأداء وحلّ المشاكل</span><span lang="en">Performance &amp; troubleshooting</span></strong><span class="card-summary"><span lang="ar">تضييق الاحتمالات لما الجهاز يبطّئ.</span><span lang="en">Narrowing down possible causes when a computer slows down.</span></span><span class="card-more"><span lang="ar">التفاصيل</span><span lang="en">Details</span></span></span></summary>
 <div class="card-body"><p lang="ar">أحب أعرف متى تظهر المشكلة وأقارن بين الأسباب المحتملة، مثل الحرارة أو ضغط الذاكرة أو إعدادات البرامج، قبل ما أقرر شو أغيّر.</p><p lang="en">I like identifying when an issue occurs and comparing possible causes, such as temperature, memory pressure, or software settings, before deciding what to change.</p></div>
 </details></div></section>
+<section class="section split music-section" id="music" data-page="home">
+  <h2><span lang="en">Music</span><span lang="ar">موسيقى</span></h2>
+  <div class="music-track">
+    <div class="music-row">
+      <div><h3><bdi>505</bdi></h3><p>Arctic Monkeys</p></div>
+      <button id="music-toggle" type="button" aria-expanded="false" aria-controls="music-player" data-video="KfEEm4Zx-EU">
+        <span lang="en">Play music</span><span lang="ar">شغّل الموسيقى</span>
+      </button>
+    </div>
+    <div id="music-player" hidden></div>
+    <a class="music-source" href="https://www.youtube.com/watch?v=KfEEm4Zx-EU" target="_blank" rel="noopener noreferrer"><span lang="en">Listen on YouTube</span><span lang="ar">اسمعها على يوتيوب</span></a>
+  </div>
+</section>
 <section class="section split" id="contact" data-page="home"><h2><span lang="ar">تواصل معي</span><span lang="en">Find me online</span></h2><div class="social"><a href="https://x.com/_8pog">X</a><a href="https://www.instagram.com/_8pog/">Instagram</a><a href="https://github.com/8pog">GitHub</a><a href="https://steamcommunity.com/profiles/76561199822552698/">Steam</a><span class="discord-handle" dir="ltr">Discord · <bdi>8pog</bdi></span></div></section>
 <section class="section showcase" id="tools" data-page="tools" hidden>
   <h2><span lang="en">Tools I built</span><span lang="ar">أدوات طوّرتها</span></h2>
@@ -609,6 +655,63 @@ document.addEventListener('click', async event => {
   if (drawer.open) await closeDrawer();
   if (location.hash !== '#' + page) history.pushState(null, '', '#' + page);
   changePage(page, true);
+});
+
+const welcome = document.querySelector('#welcome-screen');
+const enterSite = document.querySelector('#welcome-enter');
+const welcomeKey = 'abu-nar-welcome-v1';
+let welcomeTimer;
+let welcomeClosing = false;
+let welcomeSeen = false;
+try { welcomeSeen = sessionStorage.getItem(welcomeKey) === 'seen'; } catch {}
+
+async function dismissWelcome(activated = false) {
+  if (!welcome.open || welcomeClosing) return;
+  welcomeClosing = true;
+  clearTimeout(welcomeTimer);
+  if (!reduce.matches) {
+    const exit = welcome.animate([{clipPath:'inset(0)'}, {clipPath:'inset(0 0 100% 0)'}], {
+      duration:460, easing:'cubic-bezier(.65,0,.32,1)', fill:'forwards'
+    });
+    await exit.finished.catch(() => {});
+    welcome.close();
+    exit.cancel();
+  } else welcome.close();
+  if (activated) {
+    const homeHeading = document.querySelector('.hero h1');
+    homeHeading.tabIndex = -1;
+    homeHeading.focus({preventScroll:true});
+  }
+  try { sessionStorage.setItem(welcomeKey, 'seen'); } catch {}
+}
+
+enterSite.addEventListener('click', () => dismissWelcome(true));
+welcome.addEventListener('cancel', event => {
+  event.preventDefault();
+  dismissWelcome(true);
+});
+if (!welcomeSeen && (!location.hash || location.hash === '#home') && typeof welcome.showModal === 'function') {
+  welcome.showModal();
+  welcomeTimer = setTimeout(dismissWelcome, reduce.matches ? 1700 : 2200);
+}
+
+const musicToggle = document.querySelector('#music-toggle');
+const musicPlayer = document.querySelector('#music-player');
+musicToggle.addEventListener('click', () => {
+  const playing = musicPlayer.hidden;
+  if (playing) {
+    const video = document.createElement('iframe');
+    video.title = '505 · Arctic Monkeys · YouTube';
+    video.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    video.allowFullscreen = true;
+    video.referrerPolicy = 'strict-origin-when-cross-origin';
+    video.src = 'https://www.youtube-nocookie.com/embed/' + musicToggle.dataset.video + '?autoplay=1&playsinline=1';
+    musicPlayer.append(video);
+  } else musicPlayer.replaceChildren();
+  musicPlayer.hidden = !playing;
+  musicToggle.setAttribute('aria-expanded', String(playing));
+  musicToggle.querySelector('[lang="en"]').textContent = playing ? 'Close player' : 'Play music';
+  musicToggle.querySelector('[lang="ar"]').textContent = playing ? 'سكّر المشغّل' : 'شغّل الموسيقى';
 });
 </script>
 </body></html>

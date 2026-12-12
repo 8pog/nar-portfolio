@@ -227,18 +227,18 @@ html:has(#site-drawer[open]) { overflow:hidden; }
 #site-nav a:hover { background:var(--bg); color:var(--accent); }
 #site-nav a[aria-current="page"] { box-shadow:inset 0 0 0 1px var(--line); }
 #gaming { margin-block:22px 60px; padding:0; border:0; }
-.steam-profile { overflow:hidden; border:1px solid #394857; border-radius:16px; background:#17212c; color:#f0f6fc; }
-.steam-profile-top { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:clamp(20px,5vw,55px); background:linear-gradient(128deg,#253d51,#1a2736 56%,#141c25); }
+.steam-profile { overflow:hidden; border:1px solid #754225; border-radius:16px; background:#28170f; color:#fff3e9; }
+.steam-profile-top { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:clamp(20px,5vw,55px); background:linear-gradient(128deg,#673114,#3c2012 56%,#20120c); }
 .steam-identity { display:flex; align-items:center; gap:clamp(12px,3vw,24px); min-width:0; }
-.steam-identity img { display:block; width:clamp(64px,13vw,112px); height:auto; aspect-ratio:1; object-fit:cover; flex-shrink:0; border:2px solid #9dade0; border-radius:10px; background:#101921; }
+.steam-identity img { display:block; width:clamp(64px,13vw,112px); height:auto; aspect-ratio:1; object-fit:cover; flex-shrink:0; border:2px solid #f19a61; border-radius:10px; background:#1f100a; }
 .steam-identity h2 { font-size:clamp(1.4rem,4vw,2.75rem); overflow-wrap:anywhere; }
-.steam-platform { margin:0 0 3px; color:#c4d6e5; font-weight:600; }
-.steam-level { display:inline-flex; gap:.35em; align-items:center; min-height:36px; padding:4px 11px; border:1px solid #648098; border-radius:8px; color:#e1eaf2; white-space:nowrap; }
-.steam-profile-bottom { padding:clamp(18px,5vw,42px) clamp(20px,5vw,55px); border-top:1px solid #394857; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:22px; }
-.steam-total { display:grid; gap:5px; color:#c4d6e5; }
+.steam-platform { margin:0 0 3px; color:#efceba; font-weight:600; }
+.steam-level { display:inline-flex; gap:.35em; align-items:center; min-height:36px; padding:4px 11px; border:1px solid #a85e34; border-radius:8px; color:#f9ded0; white-space:nowrap; }
+.steam-profile-bottom { padding:clamp(18px,5vw,42px) clamp(20px,5vw,55px); border-top:1px solid #754225; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:22px; }
+.steam-total { display:grid; gap:5px; color:#efceba; }
 .steam-total strong { font-size:clamp(2.7rem,8vw,5rem); line-height:1; letter-spacing:-.04em; font-variant-numeric:tabular-nums; color:#ffac76; }
-.steam-profile-link { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:8px 14px; border:1px solid #648098; border-radius:8px; color:#f0f6fc; text-decoration:none; }
-.steam-profile-link:is(:hover,:focus-visible) { background:#263d50; }
+.steam-profile-link { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:8px 14px; border:1px solid #a85e34; border-radius:8px; color:#fff3e9; text-decoration:none; }
+.steam-profile-link:is(:hover,:focus-visible) { background:#63331c; }
 @media(max-width:480px) { .steam-profile-link { width:100%; justify-content:space-between; } }
 :root { view-transition-name:none; }
 main { view-transition-name:portfolio-content; }
@@ -265,17 +265,27 @@ main { view-transition-name:portfolio-content; }
   #menu-open span { font-size:.85rem; }
 }
 
-.steam-profile-summary { display:flex; align-items:center; justify-content:space-between; gap:16px 28px; flex-wrap:wrap; padding:24px clamp(20px,5vw,55px); border-top:1px solid #394857; }
-.steam-about h3 { margin:0 0 5px; color:#f0f6fc; }
-.steam-about p,.steam-badge small { color:#c4d6e5; margin:0; }
-.steam-badge { display:inline-flex; align-items:center; gap:12px; padding:8px 12px; border:1px solid #50677b; border-radius:8px; text-decoration:none; }
+.steam-profile-summary { display:flex; align-items:center; justify-content:space-between; gap:16px 28px; flex-wrap:wrap; padding:24px clamp(20px,5vw,55px); border-top:1px solid #754225; }
+.steam-about h3 { margin:0 0 5px; color:#fff3e9; }
+.steam-about p,.steam-badge small { color:#efceba; margin:0; }
+.steam-badge { display:inline-flex; align-items:center; gap:12px; padding:8px 12px; border:1px solid #91502c; border-radius:8px; text-decoration:none; }
 .steam-badge img { display:block; object-fit:contain; }
 .steam-badge small { display:block; }
-.steam-profile-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr)); gap:1px; margin:0; padding:1px 0 0; list-style:none; background:#394857; }
-.steam-profile-stats a { display:grid; align-content:start; gap:3px; min-height:83px; height:100%; padding:12px 15px; background:#192734; color:#d3e0ec; text-decoration:none; }
-.steam-profile-stats a strong { font-size:1.38rem; color:#f0f6fc; line-height:1.2; font-variant-numeric:tabular-nums; }
-.steam-badge:is(:hover,:focus-visible),.steam-profile-stats a:is(:hover,:focus-visible) { background:#294256; }
+.steam-profile-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr)); gap:1px; margin:0; padding:1px 0 0; list-style:none; background:#754225; }
+.steam-profile-stats a { display:grid; align-content:start; gap:3px; min-height:83px; height:100%; padding:12px 15px; background:#352015; color:#f0d1be; text-decoration:none; }
+.steam-profile-stats a strong { font-size:1.38rem; color:#fff3e9; line-height:1.2; font-variant-numeric:tabular-nums; }
+.steam-badge:is(:hover,:focus-visible),.steam-profile-stats a:is(:hover,:focus-visible) { background:#61311a; }
 .steam-profile-stats a:focus-visible { outline-offset:-3px; }
+
+.home-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.home-actions .cta { width:auto; }
+.home-shortcut { display:inline-flex; align-items:center; justify-content:center; min-height:48px; border:1px solid var(--line); border-radius:8px; padding:8px 14px; color:var(--accent); text-decoration:none; font-weight:600; }
+.home-shortcut:is(:hover,:focus-visible) { border-color:var(--accent); background:var(--bg); }
+.tool-suite { margin-bottom:clamp(18px,4vw,30px); max-width:65ch; }
+.tool-suite p,.tool-card p { color:var(--soft); margin:.45em 0 0; }
+.tool-suite a { display:inline-block; margin-top:11px; color:var(--accent); min-height:44px; align-content:center; }
+.tool-card { border:1px solid var(--line); border-radius:12px; padding:18px; background:var(--bg); }
+@media(max-width:480px) { .home-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));} .home-actions .cta {grid-column:1/-1;} }
 </style>
 </head>
 <body>
@@ -293,7 +303,7 @@ main { view-transition-name:portfolio-content; }
       <h2 id="drawer-title"><span lang="ar">القائمة</span><span lang="en">Menu</span></h2>
       <button id="menu-close" type="button" autofocus><span lang="ar">إغلاق</span><span lang="en">Close</span></button>
     </div>
-    <nav id="site-nav" aria-label="التنقل الرئيسي"><a href="#home" data-destination="home"><span lang="ar">الرئيسية</span><span lang="en">Home</span></a><a href="#projects" data-destination="projects"><span lang="ar">المشاريع</span><span lang="en">Projects</span></a><a href="#courses" data-destination="courses"><span lang="ar">الدورات</span><span lang="en">Courses</span></a><a href="#hardware" data-destination="hardware"><span lang="ar">الأجهزة</span><span lang="en">Hardware</span></a><a href="#gaming" data-destination="gaming"><span lang="ar">ستيم</span><span lang="en">Steam</span></a></nav>
+    <nav id="site-nav" aria-label="التنقل الرئيسي"><a href="#home" data-destination="home"><span lang="ar">الرئيسية</span><span lang="en">Home</span></a><a href="#projects" data-destination="projects"><span lang="ar">المشاريع</span><span lang="en">Projects</span></a><a href="#courses" data-destination="courses"><span lang="ar">الدورات</span><span lang="en">Courses</span></a><a href="#hardware" data-destination="hardware"><span lang="ar">الأجهزة</span><span lang="en">Hardware</span></a><a href="#gaming" data-destination="gaming"><span lang="ar">ستيم</span><span lang="en">Steam</span></a><a href="#tools" data-destination="tools"><span lang="en">My tools</span><span lang="ar">أدواتي</span></a></nav>
   </div>
 </dialog>
 <main class="wrap" id="home">
@@ -302,7 +312,10 @@ main { view-transition-name:portfolio-content; }
 <p lang="ar">التسويق يخلّيني أفكّر في الناس والرسالة، والكمبيوتر يخلّيني أفكّر في كيف تشتغل الأشياء. بين الاثنين، ألقى مساحة أجرّب فيها أدوات الذكاء الاصطناعي، وأنتبه للضوء والتفاصيل من خلال التصوير.</p>
 <p lang="en">Marketing makes me think about people and the message. Computers make me think about how things work. In between, I like experimenting with AI tools and noticing light and detail through photography.</p>
 <p class="hero-note" lang="ar">هنا أشارك اهتماماتي ودوراتي والمشاريع اللي أشتغل عليها، ومنها مكتبة GitHub.</p><p class="hero-note" lang="en">This is where I share my interests, courses, and projects, including the GitHub Library.</p>
-<a class="cta" href="#projects"><span lang="ar">شوف مشاريعي</span><span lang="en">Explore my projects</span></a>
+<div class="home-actions"><a class="cta" href="#projects"><span lang="ar">شوف مشاريعي</span><span lang="en">Explore my projects</span></a>
+  <a class="home-shortcut" href="#tools"><span lang="en">My tools</span><span lang="ar">أدواتي</span></a>
+  <a class="home-shortcut" href="#gaming"><span lang="en">Steam profile</span><span lang="ar">حساب ستيم</span></a>
+</div>
 </div><div class="hero-media">
 <figure class="motion-stage">
   <video id="nar-film" muted loop playsinline preload="none" poster="nar-poster.jpg" aria-hidden="true"><source src="nar-motion.mp4" type="video/mp4"></video>
@@ -336,6 +349,21 @@ main { view-transition-name:portfolio-content; }
 <div class="card-body"><p lang="ar">أحب أعرف متى تظهر المشكلة وأقارن بين الأسباب المحتملة، مثل الحرارة أو ضغط الذاكرة أو إعدادات البرامج، قبل ما أقرر شو أغيّر.</p><p lang="en">I like identifying when an issue occurs and comparing possible causes, such as temperature, memory pressure, or software settings, before deciding what to change.</p></div>
 </details></div></section>
 <section class="section split" id="contact" data-page="home"><h2><span lang="ar">تواصل معي</span><span lang="en">Find me online</span></h2><div class="social"><a href="https://x.com/_8pog">X</a><a href="https://www.instagram.com/_8pog/">Instagram</a><a href="https://github.com/8pog">GitHub</a><a href="https://steamcommunity.com/profiles/76561199822552698/">Steam</a><span class="discord-handle" dir="ltr">Discord · <bdi>8pog</bdi></span></div></section>
+<section class="section showcase" id="tools" data-page="tools" hidden>
+  <h2><span lang="en">Tools I built</span><span lang="ar">أدوات طوّرتها</span></h2>
+  <div class="tool-suite">
+    <h3>Abu Nar Overpowered Hub</h3>
+    <p lang="en">I built a bilingual Windows utility in Python and CustomTkinter. It brings four tools for managing Windows settings together in one desktop app.</p>
+    <p lang="ar">طوّرت تطبيق ويندوز بالعربي والإنجليزي باستخدام Python وCustomTkinter. يجمع أربع أدوات لإدارة إعدادات ويندوز في واجهة واحدة.</p>
+    <a href="https://github.com/8pog/Nar-Overpowered"><span lang="en">View the project on GitHub</span><span lang="ar">شوف المشروع على GitHub</span></a>
+  </div>
+  <div class="showcase-grid tool-grid">
+    <article class="tool-card"><h3><span lang="en">File Explorer Configuration</span><span lang="ar">تخصيص مستكشف الملفات</span></h3><p lang="en">Adjust the layout, navigation pane, compact view, and context menus in Windows File Explorer.</p><p lang="ar">اضبط ترتيب مستكشف الملفات وعناصر شريط التنقّل والعرض المضغوط وقوائم النقر بالزر الأيمن.</p></article>
+    <article class="tool-card"><h3><span lang="en">System Tweaker</span><span lang="ar">ضبط إعدادات النظام</span></h3><p lang="en">Find power plans, background app settings, and system cleanup options in one place.</p><p lang="ar">اجمع إعدادات خطط الطاقة وتطبيقات الخلفية وخيارات تنظيف النظام في مكان واحد.</p></article>
+    <article class="tool-card"><h3><span lang="en">Bloatware Remover</span><span lang="ar">إزالة التطبيقات المسبقة</span></h3><p lang="en">Review preinstalled Windows apps and choose which ones to remove.</p><p lang="ar">راجع تطبيقات ويندوز المثبّتة مسبقًا واختر التطبيقات اللي بدك تزيلها.</p></article>
+    <article class="tool-card"><h3><span lang="en">Windows AI Manager</span><span lang="ar">إدارة الذكاء الاصطناعي في ويندوز</span></h3><p lang="en">Manage built-in AI features such as Copilot and Recall according to how you use Windows.</p><p lang="ar">تحكّم بميزات الذكاء الاصطناعي المدمجة مثل Copilot وRecall حسب طريقة استخدامك لويندوز.</p></article>
+  </div>
+</section>
 <section class="section" id="gaming" data-page="gaming" hidden>
   <article class="steam-profile">
     <div class="steam-profile-top">
@@ -528,7 +556,7 @@ drawer.addEventListener('pointerup', event => {
 drawer.addEventListener('pointercancel', () => { touchStart = null; });
 reduce.addEventListener('change', () => { if (reduce.matches) drawerAnimation?.cancel(); });
 
-const destinations = new Set(['home', 'projects', 'courses', 'hardware', 'gaming']);
+const destinations = new Set(['home', 'projects', 'courses', 'hardware', 'gaming', 'tools']);
 const panels = document.querySelectorAll('[data-page]');
 const navLinks = document.querySelectorAll('#site-nav [data-destination]');
 let activePage;

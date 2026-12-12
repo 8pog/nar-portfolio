@@ -310,6 +310,12 @@ html[dir="rtl"] .welcome-title { letter-spacing:normal; }
   #welcome-screen[open] .welcome-line > :nth-child(3) { animation-delay:.26s; }
   @keyframes welcome-word { from { opacity:0; transform:translateY(.36em); filter:blur(6px); } }
 }
+
+.music-jump { display:flex; justify-content:flex-end; margin-block:8px -8px; }
+.music-jump a { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; padding:4px 11px; border-radius:8px; color:var(--accent); font-weight:600; text-decoration:none; }
+.music-jump a:is(:focus-visible,:hover) { background:var(--panel); }
+.music-jump bdi { color:var(--soft); font-variant-numeric:tabular-nums; }
+#music { scroll-margin-top:16px; }
 </style>
 </head>
 <body>
@@ -340,6 +346,12 @@ html[dir="rtl"] .welcome-title { letter-spacing:normal; }
   </div>
 </dialog>
 <main class="wrap" id="home">
+<div class="music-jump" data-page="home">
+  <a href="#music">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Zm12-2c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Z"/></svg>
+    <span lang="en">Music</span><span lang="ar">الموسيقى</span><bdi>505</bdi>
+  </a>
+</div>
 <section class="hero" data-page="home"><div class="hero-copy">
 <h1><span lang="ar">أهلًا، أنا <bdi>أحمد</bdi></span><span lang="en">Hi, I’m <bdi>Ahmad</bdi></span></h1>
 <p lang="ar">التسويق يخلّيني أفكّر في الناس والرسالة، والكمبيوتر يخلّيني أفكّر في كيف تشتغل الأشياء. بين الاثنين، ألقى مساحة أجرّب فيها أدوات الذكاء الاصطناعي، وأنتبه للضوء والتفاصيل من خلال التصوير.</p>
@@ -659,11 +671,8 @@ document.addEventListener('click', async event => {
 
 const welcome = document.querySelector('#welcome-screen');
 const enterSite = document.querySelector('#welcome-enter');
-const welcomeKey = 'abu-nar-welcome-v1';
 let welcomeTimer;
 let welcomeClosing = false;
-let welcomeSeen = false;
-try { welcomeSeen = sessionStorage.getItem(welcomeKey) === 'seen'; } catch {}
 
 async function dismissWelcome(activated = false) {
   if (!welcome.open || welcomeClosing) return;
@@ -682,7 +691,6 @@ async function dismissWelcome(activated = false) {
     homeHeading.tabIndex = -1;
     homeHeading.focus({preventScroll:true});
   }
-  try { sessionStorage.setItem(welcomeKey, 'seen'); } catch {}
 }
 
 enterSite.addEventListener('click', () => dismissWelcome(true));
@@ -690,9 +698,9 @@ welcome.addEventListener('cancel', event => {
   event.preventDefault();
   dismissWelcome(true);
 });
-if (!welcomeSeen && (!location.hash || location.hash === '#home') && typeof welcome.showModal === 'function') {
+if ((!location.hash || location.hash === '#home') && typeof welcome.showModal === 'function') {
   welcome.showModal();
-  welcomeTimer = setTimeout(dismissWelcome, reduce.matches ? 1700 : 2200);
+  welcomeTimer = setTimeout(dismissWelcome, reduce.matches ? 1700 : 2800);
 }
 
 const musicToggle = document.querySelector('#music-toggle');

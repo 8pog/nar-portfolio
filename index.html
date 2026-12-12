@@ -318,13 +318,6 @@ html[dir="rtl"] .welcome-title { letter-spacing:normal; }
 #music { scroll-margin-top:16px; }
 
 #welcome-screen { z-index:12; }
-html:has(#welcome-screen[open]):has(#music-dock:not([hidden])) .welcome-content { transform:translateY(clamp(-125px,-22vh,-75px)); }
-#music-dock { position:fixed; z-index:13; bottom:max(10px,env(safe-area-inset-bottom)); right:10px; width:min(370px,calc(100vw - 20px)); background:#1c1410; color:#fff2e9; border:1px solid #865132; border-radius:14px; box-shadow:0 14px 44px #0008; padding:8px; }
-.music-dock-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px; margin:0 4px 6px; }
-.music-dock-bar strong { color:#ffab75; font-size:.92rem; }
-.music-dock-bar strong span { color:#e4c7b5; font-weight:500; margin-inline-start:3px; }
-.music-dock-bar button { min-height:40px; border:1px solid #865132; border-radius:7px; padding:4px 9px; background:#312016; color:#fff2e9; font-size:.85rem; }
-.music-dock-bar button:disabled { opacity:.6; cursor:default; }
 #music-player iframe { margin:0; }
 .playlist-picks { position:relative; overflow:hidden; isolation:isolate; margin-top:24px; padding-top:18px; border-top:1px solid var(--line); }
 .playlist-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px 16px; margin-bottom:12px; }
@@ -343,9 +336,18 @@ html:has(#welcome-screen[open]):has(#music-dock:not([hidden])) .welcome-content 
   .playlist-picks::before { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; background:radial-gradient(circle at 14% 22%,#ff934e80 1px,transparent 2px),radial-gradient(circle at 49% 36%,#ff934e70 1px,transparent 2px),radial-gradient(circle at 85% 17%,#ff934e80 1px,transparent 2px); animation:playlist-embers 6s ease-in-out infinite alternate; }
   @keyframes playlist-embers { to { transform:translateY(-13px);opacity:.35; } }
 }
-@media (max-height:460px) and (min-width:620px) {
-  html:has(#welcome-screen[open]):has(#music-dock:not([hidden])) .welcome-content { transform:translateX(-21vw); }
-}
+
+.inline-player { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:clamp(10px,2.6vw,18px); min-width:0; }
+.inline-player .music-row { justify-content:flex-start; flex-wrap:nowrap; margin-bottom:12px; }
+.inline-player .music-row img { width:56px; height:56px; flex:none; border-radius:7px; }
+#now-track { min-width:0; overflow-wrap:anywhere; }
+.music-transport { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.music-transport button { min-height:44px; flex:1 1 auto; padding:5px 9px; border:1px solid var(--line); border-radius:8px; color:var(--fg); background:var(--panel); font-size:.875rem; }
+.music-transport button:is(:hover,:focus-visible):not(:disabled) { border-color:var(--accent); }
+.music-transport button:disabled { opacity:.48; cursor:default; }
+.music-transport [data-transport="play"] { background:var(--orange); color:var(--ink); font-weight:700; }
+#music-player iframe { width:100%; height:152px; min-height:0; aspect-ratio:auto; margin:0; }
+.track-grid a[aria-current="true"] { border-color:var(--accent); }
 </style>
 </head>
 <body>
@@ -426,13 +428,20 @@ html:has(#welcome-screen[open]):has(#music-dock:not([hidden])) .welcome-content 
 <section class="section split music-section" id="music" data-page="home">
   <h2><span lang="en">Music</span><span lang="ar">موسيقى</span></h2>
   <div class="music-track">
-    <div class="music-row">
-      <div><h3><bdi>505</bdi></h3><p>Arctic Monkeys</p></div>
-      <button id="music-toggle" type="button" aria-expanded="false" aria-controls="music-dock" data-video="qU9mHegkTc4">
-        <span lang="en">Play music</span><span lang="ar">شغّل الموسيقى</span>
-      </button>
+    <div class="inline-player" aria-label="Spotify">
+      <div class="music-row">
+        <img id="now-cover" src="https://i.scdn.co/image/ab67616d00004851b1f8da74f225fa1225cdface" width="64" height="64" alt="" decoding="async" loading="lazy">
+        <div id="now-track" aria-live="polite"><h3 id="now-title" dir="auto">505</h3><p id="now-artist" dir="auto">Arctic Monkeys</p></div>
+      </div>
+      <div class="music-transport">
+        <button type="button" data-transport="back" disabled><span lang="en">Back 10s</span><span lang="ar">رجوع 10 ث</span></button>
+        <button type="button" data-transport="play"><span lang="en">Play</span><span lang="ar">تشغيل</span></button>
+        <button type="button" data-transport="stop" disabled><span lang="en">Stop</span><span lang="ar">إيقاف</span></button>
+        <button type="button" data-transport="forward" disabled><span lang="en">Forward 10s</span><span lang="ar">تقديم 10 ث</span></button>
+      </div>
+      <div id="music-player"></div>
+      <a class="music-source" id="track-source" href="https://open.spotify.com/track/0BxE4FqsDD1Ot4YuBXwAPp"><span lang="en">Open in Spotify</span><span lang="ar">افتحها على سبوتيفاي</span></a>
     </div>
-    <a class="music-source" href="https://www.youtube.com/watch?v=qU9mHegkTc4" target="_blank" rel="noopener noreferrer"><span lang="en">Listen on YouTube</span><span lang="ar">اسمعها على يوتيوب</span></a>
     <section class="playlist-picks" aria-labelledby="playlist-title">
       <div class="playlist-head">
         <h3 id="playlist-title"><span lang="en">From my Spotify playlist</span><span lang="ar">من قائمتي على سبوتيفاي</span></h3>
@@ -510,16 +519,6 @@ html:has(#welcome-screen[open]):has(#music-dock:not([hidden])) .welcome-content 
   </article>
 </section>
 </main><footer><div class="wrap"><span lang="en">Abu Nar</span><span lang="ar">أبو نار</span></div></footer>
-<aside id="music-dock" aria-label="505 · Arctic Monkeys" hidden>
-  <div class="music-dock-bar">
-    <strong><bdi>505</bdi> <span>Arctic Monkeys</span></strong>
-    <div>
-      <button id="music-sound" type="button" disabled><span lang="en">Mute</span><span lang="ar">كتم</span></button>
-      <button id="music-close" type="button"><span lang="en">Close</span><span lang="ar">إغلاق</span></button>
-    </div>
-  </div>
-  <div id="music-player"></div>
-</aside>
 
 <script>
 const root=document.documentElement;
@@ -727,116 +726,8 @@ document.addEventListener('click', async event => {
 
 const welcome = document.querySelector('#welcome-screen');
 const enterSite = document.querySelector('#welcome-enter');
-const welcomeBehind = document.querySelectorAll('header, main, footer');
-const musicToggle = document.querySelector('#music-toggle');
-const musicDock = document.querySelector('#music-dock');
-const musicHost = document.querySelector('#music-player');
-const soundButton = document.querySelector('#music-sound');
-const musicClose = document.querySelector('#music-close');
 let welcomeTimer;
 let welcomeClosing = false;
-let youtubeReady;
-let youtubePlayer;
-let playerReady = false;
-let mutedFallback = false;
-let restoreMusicFocus = false;
-
-function updateSoundButton(muted) {
-  soundButton.querySelector('[lang="en"]').textContent = muted ? 'Unmute' : 'Mute';
-  soundButton.querySelector('[lang="ar"]').textContent = muted ? 'شغّل الصوت' : 'كتم';
-}
-
-function syncMusicToggle(open) {
-  musicToggle.setAttribute('aria-expanded', String(open));
-  musicToggle.querySelector('[lang="en"]').textContent = open ? 'Close player' : 'Play music';
-  musicToggle.querySelector('[lang="ar"]').textContent = open ? 'سكّر المشغّل' : 'شغّل الموسيقى';
-}
-
-function loadYouTubeAPI() {
-  if (window.YT?.Player) return Promise.resolve(window.YT);
-  if (!youtubeReady) {
-    youtubeReady = new Promise((resolve, reject) => {
-      window.onYouTubeIframeAPIReady = () => resolve(window.YT);
-      const script = document.createElement('script');
-      script.src = 'https://www.youtube.com/iframe_api';
-      script.addEventListener('error', reject, {once:true});
-      document.head.append(script);
-    }).catch(() => { youtubeReady = null; return null; });
-  }
-  return youtubeReady;
-}
-
-function playerIsVisible(frame) {
-  if (document.hidden || musicDock.hidden) return false;
-  const rect = frame.getBoundingClientRect();
-  const visibleWidth = Math.max(0, Math.min(rect.right, innerWidth) - Math.max(rect.left, 0));
-  const visibleHeight = Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0));
-  return visibleWidth * visibleHeight > rect.width * rect.height / 2;
-}
-
-async function openMusic(fromButton = false) {
-  if (!musicDock.hidden) return;
-  restoreMusicFocus = fromButton;
-  mutedFallback = false;
-  musicDock.hidden = false;
-  soundButton.disabled = true;
-  updateSoundButton(false);
-  syncMusicToggle(true);
-  const iframe = document.createElement('iframe');
-  iframe.title = '505 · Arctic Monkeys · YouTube';
-  iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-  iframe.allowFullscreen = true;
-  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-  const parameters = new URLSearchParams({enablejsapi:'1', playsinline:'1', origin:location.origin});
-  iframe.src = 'https://www.youtube-nocookie.com/embed/' + musicToggle.dataset.video + '?' + parameters;
-  musicHost.replaceChildren(iframe);
-  if (fromButton) musicClose.focus({preventScroll:true});
-  const api = await loadYouTubeAPI();
-  if (!api || !iframe.isConnected) return;
-  youtubePlayer = new api.Player(iframe, {events:{
-    onReady: ({target}) => {
-      playerReady = true;
-      soundButton.disabled = false;
-      updateSoundButton(target.isMuted());
-      if (playerIsVisible(iframe)) target.playVideo();
-    },
-    onStateChange: ({target}) => updateSoundButton(target.isMuted()),
-    onAutoplayBlocked: ({target}) => {
-      if (mutedFallback || !playerIsVisible(iframe)) return;
-      mutedFallback = true;
-      target.mute();
-      updateSoundButton(true);
-      target.playVideo();
-    }
-  }});
-}
-
-function closeMusic() {
-  if (musicDock.hidden) return;
-  youtubePlayer?.destroy();
-  youtubePlayer = null;
-  playerReady = false;
-  musicHost.replaceChildren();
-  musicDock.hidden = true;
-  syncMusicToggle(false);
-  if (welcome.open) enterSite.focus({preventScroll:true});
-  else if (restoreMusicFocus && !musicToggle.closest('[hidden]')) musicToggle.focus({preventScroll:true});
-}
-
-soundButton.addEventListener('click', () => {
-  if (!playerReady) return;
-  const muted = youtubePlayer.isMuted();
-  if (muted) {
-    youtubePlayer.unMute();
-    youtubePlayer.playVideo();
-  } else youtubePlayer.mute();
-  updateSoundButton(!muted);
-});
-musicClose.addEventListener('click', closeMusic);
-musicToggle.addEventListener('click', () => musicDock.hidden ? openMusic(true) : closeMusic());
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden && playerReady) youtubePlayer.pauseVideo();
-});
 
 async function dismissWelcome(activated = false) {
   if (!welcome.open || welcomeClosing) return;
@@ -850,27 +741,148 @@ async function dismissWelcome(activated = false) {
     welcome.close();
     exit.cancel();
   } else welcome.close();
-  for (const element of welcomeBehind) element.inert = false;
-  if (activated || welcome.contains(document.activeElement)) {
-    const homeHeading = document.querySelector('.hero h1');
-    homeHeading.tabIndex = -1;
-    homeHeading.focus({preventScroll:true});
+  if (activated) {
+    const heading = document.querySelector('.hero h1');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
   }
 }
-
 enterSite.addEventListener('click', () => dismissWelcome(true));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && welcome.open) dismissWelcome(true);
+welcome.addEventListener('cancel', event => {
+  event.preventDefault();
+  dismissWelcome(true);
 });
-if ((!location.hash || location.hash === '#home') && typeof welcome.show === 'function') {
-  welcome.show();
-  for (const element of welcomeBehind) element.inert = true;
-  enterSite.focus({preventScroll:true});
-  openMusic();
+if ((!location.hash || location.hash === '#home') && typeof welcome.showModal === 'function') {
+  welcome.showModal();
   welcomeTimer = setTimeout(dismissWelcome, reduce.matches ? 1700 : 2800);
 }
 
 const playlistPicks = document.querySelector('.playlist-picks');
+const playerHost = document.querySelector('#music-player');
+const inlinePlayer = document.querySelector('.inline-player');
+const title = document.querySelector('#now-title');
+const artist = document.querySelector('#now-artist');
+const cover = document.querySelector('#now-cover');
+const trackSource = document.querySelector('#track-source');
+const trackLinks = [...playlistPicks.querySelectorAll('.track-grid a')];
+const transport = Object.fromEntries([...document.querySelectorAll('[data-transport]')].map(button => [button.dataset.transport, button]));
+let embedAPI;
+let controller;
+let controllerReady = false;
+let paused = true;
+let position = 0;
+let duration = 0;
+let requestNumber = 0;
+let loadedTrack;
+let autoplayObserver;
+
+function updatePlayback(isPaused) {
+  paused = isPaused;
+  transport.play.querySelector('[lang="en"]').textContent = paused ? 'Play' : 'Pause';
+  transport.play.querySelector('[lang="ar"]').textContent = paused ? 'تشغيل' : 'وقفة';
+}
+
+function setControlsReady(ready) {
+  controllerReady = ready;
+  for (const type of ['back', 'forward', 'stop']) transport[type].disabled = !ready;
+}
+
+function loadSpotifyAPI() {
+  if (!embedAPI) {
+    embedAPI = new Promise(resolve => {
+      window.onSpotifyIframeApiReady = resolve;
+      const script = document.createElement('script');
+      script.src = 'https://open.spotify.com/embed/iframe-api/v1';
+      script.addEventListener('error', () => { embedAPI = null; resolve(null); }, {once:true});
+      document.head.append(script);
+    });
+  }
+  return embedAPI;
+}
+
+async function mountTrack() {
+  const track = trackSource.pathname.split('/').pop();
+  if (loadedTrack === track) {
+    if (controllerReady) controller.play();
+    return;
+  }
+  loadedTrack = track;
+  const request = ++requestNumber;
+  autoplayObserver?.disconnect();
+  controller?.destroy();
+  controller = null;
+  position = 0;
+  duration = 0;
+  setControlsReady(false);
+  updatePlayback(true);
+  const mount = document.createElement('div');
+  playerHost.replaceChildren(mount);
+  const api = await loadSpotifyAPI();
+  if (request !== requestNumber) return;
+  if (!api) {
+    loadedTrack = null;
+    const frame = document.createElement('iframe');
+    frame.title = title.textContent + ' · Spotify';
+    frame.src = 'https://open.spotify.com/embed/track/' + track + '?theme=0';
+    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    playerHost.replaceChildren(frame);
+    return;
+  }
+  api.createController(mount, {uri:'spotify:track:' + track, width:'100%', height:152, theme:'dark'}, embed => {
+    if (request !== requestNumber) { embed.destroy(); return; }
+    controller = embed;
+    embed.addListener('ready', () => {
+      if (request !== requestNumber) return;
+      setControlsReady(true);
+      const frame = playerHost.querySelector('iframe');
+      if (!frame || !('IntersectionObserver' in window)) {
+        embed.play();
+        return;
+      }
+      autoplayObserver = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio < .55 || document.hidden || welcome.open || request !== requestNumber) return;
+        autoplayObserver.disconnect();
+        embed.play();
+      }, {threshold:.55});
+      autoplayObserver.observe(frame);
+    });
+    embed.addListener('playback_update', ({data}) => {
+      if (request !== requestNumber) return;
+      position = data.position / 1000 || 0;
+      duration = data.duration / 1000 || 0;
+      updatePlayback(data.isPaused);
+    });
+  });
+}
+
+for (const link of trackLinks) {
+  link.addEventListener('click', event => {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    for (const item of trackLinks) item.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'true');
+    title.textContent = link.querySelector('strong').textContent;
+    artist.textContent = link.querySelector('small').textContent;
+    cover.src = link.querySelector('img').src;
+    trackSource.href = link.href;
+    inlinePlayer.scrollIntoView({behavior:reduce.matches?'instant':'smooth', block:'center'});
+    mountTrack();
+  });
+}
+transport.play.addEventListener('click', () => {
+  if (!controllerReady) mountTrack();
+  else if (paused) controller.play();
+  else controller.pause();
+});
+transport.stop.addEventListener('click', () => {
+  controller.pause();
+  controller.seek(0);
+  position = 0;
+  updatePlayback(true);
+});
+transport.back.addEventListener('click', () => controller.seek(Math.floor(Math.max(0, position - 10))));
+transport.forward.addEventListener('click', () => controller.seek(Math.floor(Math.min(duration || position + 10, position + 10))));
+
 if ('IntersectionObserver' in window) {
   const revealTracks = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
@@ -878,6 +890,12 @@ if ('IntersectionObserver' in window) {
     revealTracks.disconnect();
   }, {threshold:.1});
   revealTracks.observe(playlistPicks);
+  const prepareMusic = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .55 || welcome.open || document.hidden) return;
+    prepareMusic.disconnect();
+    if (!loadedTrack) mountTrack();
+  }, {threshold:.55});
+  prepareMusic.observe(inlinePlayer);
 }
 </script>
 </body></html>

@@ -712,7 +712,15 @@ function changePage(page, focusHeading = false) {
 }
 
 syncPage(routeFromHash());
-window.addEventListener('hashchange', () => changePage(routeFromHash()));
+function scrollToMusic() {
+  if (location.hash !== '#music') return;
+  requestAnimationFrame(() => document.querySelector('#music').scrollIntoView({behavior:'instant', block:'start'}));
+}
+window.addEventListener('hashchange', () => {
+  changePage(routeFromHash());
+  scrollToMusic();
+});
+scrollToMusic();
 reduce.addEventListener('change', () => { if (reduce.matches) pageTransition?.skipTransition(); });
 document.addEventListener('click', async event => {
   const link = event.target.closest('a[href^="#"]');

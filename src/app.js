@@ -425,7 +425,7 @@ async function repos() {
     for (const r of cache.rows) {
       if (
         !r ||
-        typeof r.name !== 'string' ||
+        typeof r.name !== 'string' || r.name.toLowerCase()==='nar-portfolio' ||
         !/^[a-z0-9][\w.-]*$/i.test(r.name)
       )
         continue
@@ -575,7 +575,54 @@ async function refreshSteam() {
   } catch {}
 }
 
+
+let visitsTimer,visitsInflight=false, counted=false, visitsImage, visitsKey=''
+function updateVisits(refresh=false){
+ clearTimeout(visitsTimer)
+ const spots=[...document.querySelectorAll('[data-visits]')]
+ if(!spots.length||document.hidden||document.prerendering)return
+ const arabic=document.documentElement.lang==='ar'
+ const key='8pog.nar-portfolio.nar.best'
+ const msg=arabic?'زيارات':'Visits'
+ const draw=()=>{
+   for(const spot of document.querySelectorAll('[data-visits]')){
+     const img=visitsImage
+     img.alt=arabic?'إجمالي زيارات الموقع':'Total site visits'
+     spot.title=arabic?'زيارات الموقع · مرة لكل تبويب':'Site visits · once per tab'
+     spot.replaceChildren(img)
+   }
+ }
+ if(visitsImage&&visitsKey===msg&&!refresh){draw();visitsTimer=setTimeout(()=>updateVisits(true),60000);return}
+ if(visitsInflight)return
+ let prior=counted
+ try{prior=prior||sessionStorage.getItem(key)==='1'}catch{}
+ const url=new URL('https://laobi.icu/badge')
+ url.search=new URLSearchParams({page_id:key,left_text:msg,left_color:'#1d1d1d',right_color:'#b44300',height:'24',format:'false',radius:'8',t:String(Date.now())})
+ if(prior||location.hostname!=='nar.best')url.searchParams.set('query_only','true')
+ visitsInflight=true
+ counted=true
+ try{sessionStorage.setItem(key,'1')}catch{}
+ const image=new Image()
+ image.referrerPolicy='no-referrer'
+ image.onload=()=>{
+   visitsInflight=false
+   if(image.naturalHeight!==24){image.onerror();return}
+   visitsImage=image
+   visitsKey=msg
+   updateVisits()
+ }
+ image.onerror=()=>{
+   visitsInflight=false
+   if(!visitsImage)for(const spot of document.querySelectorAll('[data-visits]'))spot.textContent=location.hostname==='nar.best'?(arabic?'الزيارات غير متاحة':'Visits unavailable'):(arabic?'الزيارات  —':'Visits  —')
+   visitsTimer=setTimeout(()=>updateVisits(true),60000)
+ }
+ image.src=url.href
+}
+document.addEventListener('visibilitychange',()=>updateVisits(true))
+document.addEventListener('prerenderingchange',()=>updateVisits())
+
 function mount() {
+  updateVisits()
   request?.abort()
   observer?.disconnect()
   visible = true

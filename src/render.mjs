@@ -69,7 +69,7 @@ export function render(id, ar) {
 <div class="wrap stage"><div class="copy"><div class="eyebrow">${t('Welcome to my world', 'أهلًا بك في عالمي')}</div>
 <h1 dir="ltr" aria-label="ABU NAR"><span>ABU</span> <em>NAR</em></h1>
 <p>${t('I’m Ahmad, a developer and digital creator exploring technology, marketing and photography.', 'أنا أحمد، مطوّر وصانع محتوى أستكشف التقنية والتسويق والتصوير.')}</p>
-<div class="buttons">${link('projects', t('Explore projects', 'استكشف المشاريع') + arrow, 'btn primary')}${link('about', icon('user-round') + t('About me', 'تعرّف عليّ'), 'btn')}</div>${socialsBar}</div>
+<div class="buttons">${link('projects', t('Explore projects', 'استكشف المشاريع') + arrow, 'btn primary')}${link('about', icon('user-round') + t('About me', 'تعرّف عليّ'), 'btn')}</div><div class="network-row">${socialsBar}<span class="visits" data-visits></span></div></div>
 <div class="dock"><a href="#featured" class="scroll"><span>${icon('arrow-down')}</span>${t('Scroll to explore', 'مرّر للاستكشاف')}</a>${mini}</div></div></section>
 <section class="wrap section" id="featured"><div class="eyebrow">01 / ${label('projects')}</div><div class="row"><h2>${t('Selected work', 'أعمال مختارة')}</h2>${more('projects', t('All projects', 'كل المشاريع'))}</div>${cards(projects.slice(0, 2))}</section>
 <section class="wrap section split"><div><div class="eyebrow">02 / ${date(updated)}</div><h2>${t('What I’m doing now', 'ما أعمل عليه الآن')}</h2><p>${tr(profile.now)}</p>${more('about', t('My story', 'قصتي'))}</div>${movie}</section>
@@ -161,7 +161,7 @@ export function render(id, ar) {
           date(updated),
           list([
             [
-              ['ABU NAR V2.0', 'ABU NAR V2.0'],
+              ['ABU NAR', 'ABU NAR'],
               [
                 'Preview · Bilingual static pages, lighter mobile artwork, search, saved preferences and on-demand Spotify playback.',
                 'نسخة معاينة · صفحات ثابتة بلغتين، غلاف أخف للهاتف، بحث، تفضيلات محفوظة وتشغيل سبوتيفاي عند الطلب.',
@@ -171,7 +171,7 @@ export function render(id, ar) {
         ],
       }[id]
   const main = `<main id="main" tabindex="-1">${id === 'index' ? home : `<section class="wrap inner"><div class="eyebrow">NAR / ${label(id)}</div><h1>${heading}</h1><p class="lead">${desc}</p>${content}</section>`}</main>`
-  const footer = `<footer><div class="wrap"><div class="row">${logo}${socialsBar}<a href="#main" class="circle" aria-label="${t('Top', 'للأعلى')}">${icon('arrow-up')}</a></div><nav>${pages.map((k) => link(k)).join('')}${external(playlist, 'Spotify')}${external('https://github.com/8pog/nar-portfolio', 'GitHub')}</nav><small>© <span id="year">2026</span> ABU NAR · V2.0</small></div></footer>`
+  const footer = `<footer><div class="wrap"><div class="row">${logo}<div class="network-row">${socialsBar}${id==="index"?"":`<span class="visits" data-visits></span>`}</div><a href="#main" class="circle" aria-label="${t('Top', 'للأعلى')}">${icon('arrow-up')}</a></div><nav>${pages.map((k) => link(k)).join('')}${external(playlist, 'Spotify')}${external('https://github.com/8pog/nar-portfolio', 'GitHub')}</nav><small>© <span id="year">2026</span> ABU NAR</small></div></footer>`
   return {
     header,
     main,

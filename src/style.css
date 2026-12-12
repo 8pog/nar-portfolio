@@ -1148,3 +1148,11 @@ mark {
     gap: 1px;
   }
 }
+
+.network-row {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.visits {display:inline-flex;align-items:center;min-height:24px;border-inline-start:1px solid #8886;padding-inline-start:16px;color:#aaa;font:12px Space,Alex,sans-serif}
+.visits:empty{display:none}
+.visits img{height:24px;width:auto}
+.network-row .visits{font-weight:600;color:var(--accent);white-space:nowrap}
+@media(max-width:880px){.network-row{gap:6px 10px}.network-row .socials{gap:6px}.network-row .socials>*{min-width:30px}.visits{padding-inline-start:10px}}
+@media(max-width:360px){.network-row .socials{gap:4px}.visits{padding-inline-start:4px}.visits img{height:20px;max-width:84px;object-fit:contain}}

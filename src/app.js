@@ -89,7 +89,7 @@ function media(a) {
   if (isFilm) {
     item.controls = true
     item.playsInline = true
-    item.poster = 'assets/nar-poster.jpg'
+    item.poster = a.querySelector('img').src
   } else item.alt = $('img', a).alt
   item.onerror = () =>
     $('#viewer').replaceChildren(

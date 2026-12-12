@@ -64,6 +64,7 @@ export function render(id, ar) {
       .join('')
   const more = (k, text = label(k)) => link(k, text + arrow, 'btn')
   const movie = `<a class="movie" data-film href="assets/nar-motion.mp4"><img src="assets/nar-poster.jpg" loading="lazy" alt=""><span>${icon('play')} ${t('Play NAR motion', 'شاهد فيديو نار')}</span></a>`
+  const showcase = `<a class="movie premiere" id="showcase" data-film href="nar-showcase.mp4"><img src="nar-showcase.jpg" loading="lazy" alt=""><span>${icon('play')} ${t('Watch showcase', 'شاهد الاستعراض')} · <bdi>1:54</bdi></span></a>`
   const mini = `<button data-do="listen" class="js mini" ><span class="sr" data-listen></span><span class="disc">${icon('play')}</span><span dir="ltr"><b data-song>505</b><small data-artist>Arctic Monkeys</small></span><span class="wave" aria-hidden="true">${[9, 16, 7, 21, 27, 13, 20, 10, 24, 16, 7, 13, 5].map((h) => `<i style="height:${h}px"></i>`).join('')}</span></button>`
   const home = `<section class="hero"><div class="scene"><picture><source media="(max-width:700px)" srcset="assets/mobile.webp"><img src="assets/eclipse.webp" width="1672" height="940" fetchpriority="high" alt=""></picture></div>
 <div class="wrap stage"><div class="copy"><div class="eyebrow">${t('Welcome to my world', 'أهلًا بك في عالمي')}</div>
@@ -72,7 +73,7 @@ export function render(id, ar) {
 <div class="buttons">${link('projects', t('Explore projects', 'استكشف المشاريع') + arrow, 'btn primary')}${link('about', icon('user-round') + t('About me', 'تعرّف عليّ'), 'btn')}</div><div class="network-row">${socialsBar}<span class="visits" data-visits></span></div></div>
 <div class="dock"><a href="#featured" class="scroll"><span>${icon('arrow-down')}</span>${t('Scroll to explore', 'مرّر للاستكشاف')}</a>${mini}</div></div></section>
 <section class="wrap section" id="featured"><div class="eyebrow">01 / ${label('projects')}</div><div class="row"><h2>${t('Selected work', 'أعمال مختارة')}</h2>${more('projects', t('All projects', 'كل المشاريع'))}</div>${cards(projects.slice(0, 2))}</section>
-<section class="wrap section split"><div><div class="eyebrow">02 / ${date(updated)}</div><h2>${t('What I’m doing now', 'ما أعمل عليه الآن')}</h2><p>${tr(profile.now)}</p>${more('about', t('My story', 'قصتي'))}</div>${movie}</section>
+<section class="wrap section split"><div><div class="eyebrow">02 / ${date(updated)}</div><h2>${t('What I’m doing now', 'ما أعمل عليه الآن')}</h2><p>${tr(profile.now)}</p>${more('about', t('My story', 'قصتي'))}</div>${showcase}</section>
 <div class="wrap links">${['tools', 'photography', 'gaming', 'changelog'].map((k) => link(k, label(k) + arrow)).join('')}</div>`
   const project = projects.find((p) => p.id === id)
   const github =

@@ -226,21 +226,35 @@ html:has(#site-drawer[open]) { overflow:hidden; }
 #site-nav a { display:flex; align-items:center; min-height:48px; padding:8px 14px; border-radius:8px; color:var(--fg); text-decoration:none; }
 #site-nav a:hover { background:var(--bg); color:var(--accent); }
 #site-nav a[aria-current="page"] { box-shadow:inset 0 0 0 1px var(--line); }
-.game-list { list-style:none; padding:0; margin:0 0 18px; }
-.game-list li { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 0; border-top:1px solid var(--line); }
-.game-list a { font-weight:700; }
-.game-hours { color:var(--accent); font-variant-numeric:tabular-nums; }
-.steam-snapshot { margin:0 0 12px; color:var(--soft); }
-#gaming { margin-block:22px 60px; }
+#gaming { margin-block:22px 60px; padding:0; border:0; }
+.steam-profile { overflow:hidden; border:1px solid #394857; border-radius:16px; background:#17212c; color:#f0f6fc; }
+.steam-profile-top { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:clamp(20px,5vw,55px); background:linear-gradient(128deg,#253d51,#1a2736 56%,#141c25); }
+.steam-identity { display:flex; align-items:center; gap:clamp(12px,3vw,24px); min-width:0; }
+.steam-identity img { display:block; width:clamp(64px,13vw,112px); height:auto; aspect-ratio:1; object-fit:cover; flex-shrink:0; border:2px solid #9dade0; border-radius:10px; background:#101921; }
+.steam-identity h2 { font-size:clamp(1.4rem,4vw,2.75rem); overflow-wrap:anywhere; }
+.steam-platform { margin:0 0 3px; color:#c4d6e5; font-weight:600; }
+.steam-level { display:inline-flex; gap:.35em; align-items:center; min-height:36px; padding:4px 11px; border:1px solid #648098; border-radius:8px; color:#e1eaf2; white-space:nowrap; }
+.steam-profile-bottom { padding:clamp(18px,5vw,42px) clamp(20px,5vw,55px); border-top:1px solid #394857; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:22px; }
+.steam-total { display:grid; gap:5px; color:#c4d6e5; }
+.steam-total strong { font-size:clamp(2.7rem,8vw,5rem); line-height:1; letter-spacing:-.04em; font-variant-numeric:tabular-nums; color:#ffac76; }
+.steam-profile-link { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:8px 14px; border:1px solid #648098; border-radius:8px; color:#f0f6fc; text-decoration:none; }
+.steam-profile-link:is(:hover,:focus-visible) { background:#263d50; }
+@media(max-width:480px) { .steam-profile-link { width:100%; justify-content:space-between; } }
 :root { view-transition-name:none; }
 main { view-transition-name:portfolio-content; }
 ::view-transition { pointer-events:none; }
 ::view-transition-group(portfolio-content) { animation:none; }
 ::view-transition-old(portfolio-content),::view-transition-new(portfolio-content) { mix-blend-mode:normal; }
-::view-transition-old(portfolio-content) { animation:portfolio-fade-out 300ms ease-in-out both; }
-::view-transition-new(portfolio-content) { animation:portfolio-fade-in 300ms ease-in-out both; }
-@keyframes portfolio-fade-out { to {opacity:0} }
-@keyframes portfolio-fade-in { from {opacity:0} }
+::view-transition-old(portfolio-content) { animation:portfolio-exit 285ms cubic-bezier(.55,.05,.8,.45) both; }
+::view-transition-new(portfolio-content) { animation:portfolio-reveal 560ms cubic-bezier(.22,.8,.25,1) both; }
+@keyframes portfolio-exit {
+  to { opacity:0; transform:translateY(-20px) scale(.975); filter:brightness(.36); }
+}
+@keyframes portfolio-reveal {
+  0% { opacity:0; clip-path:polygon(0 0,5% 0,0 100%,0 100%); transform:translateY(20px) scale(1.025); filter:brightness(.48) sepia(.5) saturate(1.6); }
+  26% { opacity:1; }
+  100% { opacity:1; clip-path:polygon(0 0,117% 0,100% 100%,0 100%); transform:none; filter:none; }
+}
 @media (prefers-reduced-motion:reduce) {
   ::view-transition-old(portfolio-content),::view-transition-new(portfolio-content) { animation:none; }
 }
@@ -267,7 +281,7 @@ main { view-transition-name:portfolio-content; }
       <h2 id="drawer-title"><span lang="ar">القائمة</span><span lang="en">Menu</span></h2>
       <button id="menu-close" type="button" autofocus><span lang="ar">إغلاق</span><span lang="en">Close</span></button>
     </div>
-    <nav id="site-nav" aria-label="التنقل الرئيسي"><a href="#home" data-destination="home"><span lang="ar">الرئيسية</span><span lang="en">Home</span></a><a href="#projects" data-destination="projects"><span lang="ar">المشاريع</span><span lang="en">Projects</span></a><a href="#courses" data-destination="courses"><span lang="ar">الدورات</span><span lang="en">Courses</span></a><a href="#hardware" data-destination="hardware"><span lang="ar">الأجهزة</span><span lang="en">Hardware</span></a><a href="#gaming" data-destination="gaming"><span lang="ar">الألعاب</span><span lang="en">Gaming</span></a></nav>
+    <nav id="site-nav" aria-label="التنقل الرئيسي"><a href="#home" data-destination="home"><span lang="ar">الرئيسية</span><span lang="en">Home</span></a><a href="#projects" data-destination="projects"><span lang="ar">المشاريع</span><span lang="en">Projects</span></a><a href="#courses" data-destination="courses"><span lang="ar">الدورات</span><span lang="en">Courses</span></a><a href="#hardware" data-destination="hardware"><span lang="ar">الأجهزة</span><span lang="en">Hardware</span></a><a href="#gaming" data-destination="gaming"><span lang="ar">ستيم</span><span lang="en">Steam</span></a></nav>
   </div>
 </dialog>
 <main class="wrap" id="home">
@@ -310,15 +324,29 @@ main { view-transition-name:portfolio-content; }
 <div class="card-body"><p lang="ar">أحب أعرف متى تظهر المشكلة وأقارن بين الأسباب المحتملة، مثل الحرارة أو ضغط الذاكرة أو إعدادات البرامج، قبل ما أقرر شو أغيّر.</p><p lang="en">I like identifying when an issue occurs and comparing possible causes, such as temperature, memory pressure, or software settings, before deciding what to change.</p></div>
 </details></div></section>
 <section class="section split" id="contact" data-page="home"><h2><span lang="ar">تواصل معي</span><span lang="en">Find me online</span></h2><div class="social"><a href="https://x.com/_8pog">X</a><a href="https://www.instagram.com/_8pog/">Instagram</a><a href="https://github.com/8pog">GitHub</a><a href="https://steamcommunity.com/profiles/76561199822552698/">Steam</a><span class="discord-handle" dir="ltr">Discord · <bdi>8pog</bdi></span></div></section>
-<section class="section showcase" id="gaming" data-page="gaming" hidden>
-  <h2><span lang="ar">الألعاب على ستيم</span><span lang="en">Steam gaming</span></h2>
-  <ul class="game-list">
-    <li><a href="https://store.steampowered.com/app/730/" dir="ltr">Counter-Strike 2</a><span class="game-hours"><bdi>481</bdi> <span lang="en">hours played</span><span lang="ar">ساعة لعب</span></span></li>
-    <li><a href="https://store.steampowered.com/app/3199170/" dir="ltr">BLOODSTRIKE</a><span class="game-hours"><bdi>0.2</bdi> <span lang="en">hours played</span><span lang="ar">ساعة لعب</span></span></li>
-    <li><a href="https://store.steampowered.com/app/108710/" dir="ltr">Alan Wake</a><span class="game-hours"><bdi>0.1</bdi> <span lang="en">hours played</span><span lang="ar">ساعة لعب</span></span></li>
-  </ul>
-  <p class="steam-snapshot"><span lang="ar">لقطة من سجل ستيم في ديسمبر 2026.</span><span lang="en">Steam playtime snapshot, December 2026.</span></p>
-  <a href="https://steamcommunity.com/profiles/76561199822552698/"><span lang="ar">افتح بروفايلي على ستيم</span><span lang="en">View my Steam profile</span></a>
+<section class="section" id="gaming" data-page="gaming" hidden>
+  <article class="steam-profile">
+    <div class="steam-profile-top">
+      <div class="steam-identity">
+        <img src="https://avatars.fastly.steamstatic.com/3564f9e126a7a6831729b82c6fbdc7afaa747347_full.jpg" width="112" height="112" alt="" decoding="async" referrerpolicy="no-referrer">
+        <div>
+          <p class="steam-platform">Steam</p>
+          <h2><bdi>! ナル</bdi></h2>
+        </div>
+      </div>
+      <span class="steam-level"><span lang="en">Level</span><span lang="ar">المستوى</span> <bdi>20</bdi></span>
+    </div>
+    <div class="steam-profile-bottom">
+      <div class="steam-total">
+        <strong><bdi>6,342</bdi></strong>
+        <span lang="en">Total hours played</span><span lang="ar">إجمالي ساعات اللعب</span>
+      </div>
+      <a class="steam-profile-link" href="https://steamcommunity.com/profiles/76561199822552698/">
+        <span lang="ar">افتح بروفايلي على ستيم</span><span lang="en">View Steam profile</span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+      </a>
+    </div>
+  </article>
 </section>
 </main><footer><div class="wrap"><span lang="en">Abu Nar</span><span lang="ar">أبو نار</span></div></footer>
 <script>

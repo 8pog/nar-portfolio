@@ -24,6 +24,7 @@ jobs:
         run: |
           set -eu
           cp steam.json "$RUNNER_TEMP/snapshot.json"
+          git restore --worktree -- steam.json
           if git ls-remote --exit-code --heads origin steam-data >/dev/null; then
             git fetch --depth=1 origin refs/heads/steam-data
             git switch --detach FETCH_HEAD
@@ -34,5 +35,6 @@ jobs:
           git add -- steam.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh Steam profile counters"
           git push origin HEAD:refs/heads/steam-data
+
 
 

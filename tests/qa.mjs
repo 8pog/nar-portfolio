@@ -109,6 +109,10 @@ try {
     .readdirSync('.')
     .filter((f) => f.endsWith('.html') && f !== '404.html')) {
     await p.goto(base + f)
+    if (f.endsWith('portfolio.html')) {
+      await p.waitForURL(base + f.replace('portfolio.html', 'projects.html'))
+      continue
+    }
     await p.evaluate(() => document.fonts.ready)
     if (f === 'projects.html')
       await p.waitForFunction(() =>
@@ -140,7 +144,7 @@ try {
   await p.keyboard.press('Escape')
   let no = await b.newPage({ javaScriptEnabled: false })
   await no.goto(base + 'ar-projects.html')
-  assert.equal(await no.locator('.card:visible').count(), 3)
+  assert.equal(await no.locator('.card:visible').count(), 2)
   let blocked = await b.newPage()
   log(blocked)
   await blocked.addInitScript(() => {

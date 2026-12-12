@@ -82,7 +82,7 @@ export function render(id, ar) {
   const details = (p) =>
     `<div class="split"><div><bdi>${p.tech}</bdi><p>${tr(p.detail)}</p><small>${t('Updated', 'آخر تحديث')} · ${date(p.date)}</small><div class="buttons">${p.url ? external(p.url, t('Visit library', 'افتح المكتبة') + arrow, 'btn primary') : ''}${p.release ? external('https://github.com/8pog/' + p.repo + '/releases/tag/' + p.release, t('Release', 'الإصدار') + ' ' + p.release + arrow, 'btn primary') : ''}${external('https://github.com/8pog/' + p.repo, 'GitHub' + arrow, 'btn')}</div></div><a data-expand href="assets/${p.id === 'portfolio' ? 'eclipse' : p.id}.webp"><img class="preview" src="assets/${p.id === 'portfolio' ? 'eclipse' : p.id}.webp" alt="${p.name}"></a></div>${p.id === 'hub' ? list(bio.tools) : ''}<br>${more('projects')}`
   const steamURL = socials[4][2]
-  const gaming = `<div class="steam"><img src="assets/steam.jpg" width="120" height="120" alt=""><h2 dir="ltr">! ナル</h2><b>${t('Level', 'المستوى')} 20 · 6,342 ${t('hours played', 'ساعة لعب')}</b><p>${t('The Lone Swordsman — A quiet blade beneath a moonless sky. Where the embers fade, I remain.', 'السيّاف الوحيد — نصلٌ صامت تحت سماءٍ بلا قمر. حيث يخبو الجمر، أبقى.')}</p>${external(steamURL, t('Steam profile', 'حساب ستيم') + arrow, 'btn primary')}</div><div class="links">${steam.map(([v, path, en, arabic]) => external(steamURL + path + '/', v + ' ' + t(en, arabic) + arrow)).join('')}${external(steamURL + 'gamecards/1836120', 'Ruthless · 400 XP' + arrow)}</div>`
+  const gaming = `<div class="steam"><img src="assets/steam.jpg" width="120" height="120" alt=""><h2 dir="ltr">! ナル</h2><b>${t('Level', 'المستوى')} 20</b><p>${t('The Lone Swordsman — A quiet blade beneath a moonless sky. Where the embers fade, I remain.', 'السيّاف الوحيد — نصلٌ صامت تحت سماءٍ بلا قمر. حيث يخبو الجمر، أبقى.')}</p>${external(steamURL, t('Steam profile', 'حساب ستيم') + arrow, 'btn primary')}</div><div class="links">${steam.map(([v, path, en, arabic]) => external(steamURL + path + '/', v + ' ' + t(en, arabic) + arrow)).join('')}${external(steamURL + 'gamecards/1836120', 'Ruthless · 400 XP' + arrow)}</div><p>${t('Archive · 6,342 hours played as recorded on the previous site.','الأرشيف · 6,342 ساعة لعب بحسب الموقع السابق.')}</p>`
   const contact = socials
     .map(
       ([n, user, url]) =>
@@ -195,4 +195,6 @@ export function render(id, ar) {
     label,
   }
 }
+
+
 

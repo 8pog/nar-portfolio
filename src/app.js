@@ -497,6 +497,84 @@ function progress() {
   })
 }
 window.addEventListener('scroll', progress, { passive: true })
+let steamRequest, steamCache
+async function refreshSteam() {
+  steamRequest?.abort()
+  const hero = $('.steam')
+  if (!hero) return
+  const status = $('.inner .lead')
+  const task = (steamRequest = new AbortController())
+  const paths = ['badges', 'awards', 'myworkshopfiles', 'images', 'screenshots']
+  const valid = (n) => Number.isSafeInteger(n) && n >= 0 && n < 1000000000
+  const showSnapshot = (snapshot, backup = false) => {
+    if (!snapshot || task.signal.aborted || !hero.isConnected) return false
+    const timestamp = Date.parse(snapshot.updated)
+    if (!Number.isFinite(timestamp) || timestamp > Date.now() + 600000)
+      return false
+    if (snapshot.hidden === true) {
+      status.textContent = t('Stats are private.', 'الإحصاءات خاصة.')
+      hero.nextElementSibling.hidden = true
+      $('b', hero).hidden = true
+      return true
+    }
+    if (
+      !valid(snapshot.level) ||
+      !paths.every((k) => valid(snapshot.counts?.[k]))
+    )
+      return false
+    const date = new Date(timestamp).toLocaleString(root.lang, {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    })
+    status.textContent =
+      (backup || Date.now() - timestamp > 43200000
+        ? t('Saved Steam stats · ', 'نسخة محفوظة من ستيم · ')
+        : t('Steam stats updated · ', 'آخر تحديث من ستيم · ')) + date
+    $('b', hero).textContent = t('Level ', 'المستوى ') + snapshot.level
+    for (const path of paths) {
+      const link = $('.steam + .links a[href$="/' + path + '/"]')
+      if (link?.firstChild?.nodeType === 3)
+        link.firstChild.data = link.firstChild.data.replace(
+          /^[\d,]+/,
+          String(snapshot.counts[path]),
+        )
+    }
+    return true
+  }
+  if (
+    steamCache &&
+    Date.now() - steamCache.at < 600000 &&
+    showSnapshot(steamCache.value)
+  )
+    return
+  const get = async (url) => {
+    const response = await fetch(url, {
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      signal: AbortSignal.any([task.signal, AbortSignal.timeout(5000)]),
+    })
+    if (!response.ok) throw Error('No Steam snapshot')
+    return response.json()
+  }
+  try {
+    const value = await get(
+      'https://raw.githubusercontent.com/8pog/nar-portfolio/steam-data/steam.json',
+    )
+    if (showSnapshot(value)) {
+      steamCache = { value, at: Date.now() }
+      local('steam', JSON.stringify(value))
+      return
+    }
+  } catch {}
+  if (task.signal.aborted) return
+  try {
+    if (showSnapshot(JSON.parse(local('steam')), true)) return
+  } catch {}
+  try {
+    showSnapshot(await get('steam.json'), true)
+  } catch {}
+}
+
 function mount() {
   request?.abort()
   observer?.disconnect()
@@ -537,6 +615,7 @@ function mount() {
       )
     }
   }
+  refreshSteam()
   window.music?.refresh()
   repos()
 }
@@ -582,4 +661,3 @@ else if (page === 'index' && motion() && !saved('skip')) {
     }
   } catch {}
 }
-
